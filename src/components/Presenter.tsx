@@ -37,7 +37,7 @@ export function ConceptBadge() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Concept prototype — open presenter controls"
-        className={`fixed left-1/2 z-[60] -translate-x-1/2 rounded-full border border-white/10 bg-night-950/60 px-2.5 py-[3px] text-[9px] font-semibold uppercase tracking-[0.2em] text-white/55 backdrop-blur-md transition hover:text-white lg:hidden ${dim ? 'opacity-40' : ''}`}
+        className={`fixed left-1/2 z-[60] -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-2.5 py-[3px] text-[9px] font-semibold uppercase tracking-[0.2em] text-white/55 backdrop-blur-md transition hover:text-white lg:hidden ${dim ? 'opacity-40' : ''}`}
         style={{ top: 'calc(env(safe-area-inset-top) + 6px)' }}
       >
         Concept prototype
@@ -45,9 +45,9 @@ export function ConceptBadge() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Concept prototype · simulated — open presenter controls"
-        className={`fixed left-1/2 top-[5px] z-[60] hidden -translate-x-1/2 rounded-full border border-white/10 bg-night-950/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55 backdrop-blur-md transition hover:text-white lg:block ${dim ? 'opacity-40' : ''}`}
+        className={`fixed bottom-4 left-4 z-[60] hidden rounded-full border border-white/10 bg-black/70 px-2.5 py-[3px] text-[9px] font-semibold uppercase tracking-[0.2em] text-white/55 backdrop-blur-md transition hover:text-white lg:block ${dim ? 'opacity-40' : ''}`}
       >
-        Concept prototype · Simulated
+        Concept prototype
       </button>
       <PresenterPanel open={open} onClose={() => setOpen(false)} />
     </>

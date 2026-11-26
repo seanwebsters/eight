@@ -41,7 +41,6 @@ export const ART = {
   art: '/art/art.webp',
   device_hero: '/art/device_hero.webp',
   device_pillow: '/art/device_pillow.webp',
-  device_detail: '/art/device_detail.webp',
   device_case: '/art/device_case.webp',
   sleeper: '/art/sleeper.webp',
   moonclouds: '/art/moonclouds.webp',

@@ -52,7 +52,7 @@ export default function Explore() {
   const showNotice = results.some((r) => r.illustrative);
 
   return (
-    <div className="px-5 pt-[84px] sm:px-8 lg:px-8 lg:pt-2">
+    <div className="px-5 pt-[84px] sm:px-8 lg:px-14 lg:pt-[104px]">
       <h1 className="font-display text-[34px] leading-none sm:text-5xl">Explore</h1>
       <p className="mt-2 text-[14px] text-white/50">{EXPERIENCES.length + state.created.length + LIVE_EVENTS.length + SUBJECTS.length} experiences for the sleeping mind</p>
 
@@ -107,7 +107,7 @@ export default function Explore() {
         <AnimatePresence>
           {results.map((e) => (
             <motion.div key={e.id} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.25 }} className="[&>a]:!w-full">
-              <ExperienceCard e={e} to={linkFor(e)} badge={e.kind === 'live' ? <LiveBadge label="Live" /> : e.kind === 'created' ? <CreatedBadge /> : undefined} />
+              <ExperienceCard e={e} variant="tile" to={linkFor(e)} badge={e.kind === 'live' ? <LiveBadge label="Live" /> : e.kind === 'created' ? <CreatedBadge /> : undefined} />
             </motion.div>
           ))}
         </AnimatePresence>

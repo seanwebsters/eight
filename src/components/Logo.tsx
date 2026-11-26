@@ -29,12 +29,12 @@ export function Emblem({ size = 28, glow = false, draw = false, className = '', 
     <svg width={size * 0.72} height={size} viewBox="9 4 46 56" className={className} aria-hidden>
       <defs>
         <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f4f0ff" />
-          <stop offset="1" stopColor="#c7b6ff" />
+          <stop offset="0" stopColor="#F5EFE6" />
+          <stop offset="1" stopColor="#E8D8C3" />
         </linearGradient>
         <filter id={`${id}f`} x="-60%" y="-60%" width="220%" height="220%">
           <feGaussianBlur stdDeviation="2.2" result="b" />
-          <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.5  0 0 0 0 1  0 0 0 0.9 0" result="c" />
+          <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.91  0 0 0 0 0.85  0 0 0 0 0.76  0 0 0 0.45 0" result="c" />
           <feMerge><feMergeNode in="c" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
       </defs>

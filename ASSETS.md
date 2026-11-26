@@ -47,7 +47,6 @@ Every image in the app lives in `public/art/` as a 1600px WebP. All artwork is o
 | `art.webp` | Learn: Art | A grand classical museum gallery at night, moonlight through skylights, marble statues and great oil paintings, empty and hushed |
 | `device_hero.webp` | EIGHT One render (pairing, device page) | Premium product photography of a soft sleep headband wearable made of midnight-blue knit fabric, seamless band with a small softly illuminated figure-eight infinity emblem glowing pale lavender on the front, elegant minimalist industrial design like Apple, floating on a pure near-black background with soft rim light, 3/4 view |
 | `device_pillow.webp` | EIGHT One lifestyle; onboarding | Premium product photography: a soft midnight-blue knit sleep headband with a small glowing pale lavender figure-eight emblem, resting on a crisp white linen pillow in a dim moonlit bedroom, calm, Apple-style lifestyle shot |
-| `device_detail.webp` | EIGHT One emblem macro | Extreme close-up macro product photography of a midnight-blue knit fabric band with a softly illuminated figure-eight infinity emblem beneath the fabric, pale lavender glow, near-black background, premium materials |
 | `device_case.webp` | EIGHT One dock | Premium product photography: a minimalist matte midnight-blue charging dock, oval shaped, with a soft fabric sleep headband resting on it, small glowing figure-eight emblem, near-black background, Apple industrial design |
 | `sleeper.webp` | Onboarding screen 2 | A person peacefully asleep in a beautiful dark bedroom lit by moonlight through tall windows, wearing a slim soft midnight-blue headband with a tiny glowing emblem, serene, dreamy haze |
 | `moonclouds.webp` | Onboarding screen 1; membership | A vast sea of clouds at night under a luminous full moon, stars, endless calm horizon, deep indigo |
@@ -62,6 +61,10 @@ Every image in the app lives in `public/art/` as a 1600px WebP. All artwork is o
 | `replay_3.webp` | Morning Replay interpretation | Impressionistic dreamlike painting, soft brushstrokes, flying over a city of lanterns at night, surreal and joyful, muted indigo and amber |
 | `replay_4.webp` | Morning Replay interpretation | Impressionistic dreamlike painting, soft brushstrokes, a forest where trees are made of light and a staircase climbs into the sky, surreal, muted teal and violet |
 
+## EIGHT One renders
+
+The current `device_hero`, `device_pillow` and `device_case` images are the original midnight-blue renders, recoloured to matte-black knit with a champagne emblem by `scripts/recolour-device.py`. The prompts in `assets.json` describe the intended matte-black renders; generating them natively (and a macro emblem detail shot) is the top item on the wish-list below.
+
 ## Regenerating
 
 ```bash
@@ -72,6 +75,8 @@ python3 scripts/optimise-assets.py raw-assets
 ## Additional imagery that would elevate the prototype
 
 - Short looping video plates (5–8s) for the home hero and trailers, replacing Ken Burns motion on stills.
+- Native matte-black EIGHT One renders with a champagne emblem, including a macro emblem detail.
+- A Barcelona scene for Learn Spanish (it currently uses the Seville plaza image) and a New Year’s Eve harbour scene for cultural events.
 - A true 3D/turntable render set of EIGHT One (front, side, back, on-head) from industrial design CAD.
 - Portrait (9:16) crops of key originals for full-screen mobile heroes.
 - A larger Morning Replay library (20–30 painterly scenes) so interpretations repeat less often.

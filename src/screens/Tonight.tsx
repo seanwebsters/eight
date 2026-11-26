@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { AlarmClock, ChevronLeft, Clock, Pause, Play, Shield } from 'lucide-react';
+import { ChevronLeft, Pause, Play } from 'lucide-react';
 import { INTENSITY_LABEL, SOUNDSCAPES, type Intensity, type SoundscapeId } from '../data/catalog';
 import { useStore } from '../state/store';
 import { Img } from '../components/Img';
@@ -10,6 +10,7 @@ import { Segmented, Toggle } from '../components/Toggle';
 import { Sheet } from '../components/Sheet';
 import { PairingFlow } from '../components/Pairing';
 import { SimTag } from '../components/Cards';
+import { TitleTreatment } from '../components/TitleTreatment';
 import { ambient } from '../lib/audio';
 import { useAmbient } from '../lib/useAmbient';
 import { clock } from '../lib/time';
@@ -42,101 +43,86 @@ export default function Tonight() {
   const setPref = (k: keyof typeof p, v: boolean | number) => set((s) => ({ ...s, prefs: { ...s.prefs, [k]: v } }));
 
   return (
-    <div className="relative min-h-[100svh] bg-night-950">
-      <div className="fixed inset-0">
+    <div className="relative min-h-[100svh] bg-black">
+      <div className="absolute inset-x-0 top-0 h-[78svh] overflow-hidden lg:fixed lg:inset-0 lg:h-auto">
         <Img src={e.art} alt="" className="h-full w-full object-cover kenburns" />
-        <div className="absolute inset-0 bg-gradient-to-b from-night-950/50 via-night-950/70 to-night-950" />
-        <div className="absolute inset-0 bg-night-950/30 lg:bg-gradient-to-r lg:from-night-950/90 lg:via-night-950/50 lg:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/40 to-black/70 lg:block" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-40 pt-safe sm:px-8 lg:grid lg:grid-cols-[1fr_440px] lg:gap-16 lg:pb-16">
-        <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center">
-          <button onClick={() => { audio.stop(); nav(-1); }} className="mt-9 flex items-center gap-1 text-[14px] text-white/70 hover:text-white lg:absolute lg:top-6"><ChevronLeft size={18} />Back</button>
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="pt-[22vh] lg:pt-0">
-            <div className="eyebrow">Tonight’s experience</div>
-            <h1 className="mt-3 font-display text-[40px] leading-[1.02] text-balance sm:text-6xl">{e.title}</h1>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{e.tagline}</p>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/60">
-              <span className="flex items-center gap-1.5"><Clock size={14} />{e.duration} min guided, then rest</span>
-              <span className="flex items-center gap-1.5"><AlarmClock size={14} />Wake {clock(wake)} · ~{hours.toFixed(1)}h</span>
+      <div className="relative mx-auto max-w-6xl px-5 pb-36 pt-safe sm:px-8 lg:grid lg:min-h-screen lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center lg:gap-20 lg:pb-10">
+        <div>
+          <button onClick={() => { audio.stop(); nav(-1); }} className="mt-10 flex items-center gap-0.5 text-[15px] text-ivory/80 hover:text-ivory lg:mt-0"><ChevronLeft size={20} />Back</button>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }} className="pt-[24svh] lg:pt-16">
+            <p className="max-w-sm text-[15px] font-medium leading-snug text-champagne">Tonight, you’re going somewhere extraordinary.</p>
+            <div className="mt-4"><TitleTreatment e={e} size="xl" /></div>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              <span className="tag">{e.duration} min, then rest</span>
+              <span className="tag">Wake {clock(wake)}</span>
+              <span className="tag">~{hours.toFixed(1)} h of sleep</span>
             </div>
           </motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.9 }} className="mt-10 space-y-3 lg:mt-0 lg:py-20">
-          {/* Wearable */}
-          <div className="rounded-3xl glass p-5 hairline">
-            <div className="flex items-center gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-night-700"><Emblem size={26} glow={state.paired} /></div>
-              <div className="flex-1">
+        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="mt-10 space-y-6 lg:mt-0">
+          <div>
+            <div className="mb-2 px-1 eyebrow">Wearable</div>
+            <div className="flex items-center gap-3.5 rounded-[18px] bg-surface/90 p-4 backdrop-blur-xl">
+              <div className="grid h-11 w-11 place-items-center rounded-[12px] bg-black"><Emblem size={22} /></div>
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 text-[15px] font-medium">EIGHT One <SimTag /></div>
-                <div className="text-[13px] text-white/55">{state.paired ? 'Connected · 86% battery · good fit' : 'Not connected'}</div>
+                <div className="text-[13px] text-ink">{state.paired ? 'Ready · 86% · good fit' : 'Not connected · audio-only tonight'}</div>
               </div>
-              {!state.paired && <button className="rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-night-950" onClick={() => setPairing(true)}>Pair</button>}
-              {state.paired && <span className="h-2.5 w-2.5 rounded-full bg-emerald-300 shadow-[0_0_12px_rgba(110,231,183,0.8)]" />}
+              {state.paired ? <span className="h-2.5 w-2.5 rounded-full bg-[#30d158]" /> : <button className="rounded-full bg-champagne px-4 py-2 text-[13px] font-semibold text-black" onClick={() => setPairing(true)}>Connect</button>}
             </div>
-            {state.paired && (
-              <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] text-white/50">
-                {[['EEG', 'Ready'], ['Heart', '62 bpm'], ['Sleep sensing', 'Armed']].map(([k, v]) => (
-                  <div key={k} className="rounded-xl bg-white/[0.05] py-2"><div className="text-[13px] font-medium text-white">{v}</div>{k}</div>
-                ))}
-              </div>
-            )}
-            {!state.paired && <p className="mt-3 text-xs text-white/45">You can still begin: the bedtime experience will run as an audio-only simulation.</p>}
           </div>
 
-          {/* Soundscape */}
-          <div className="rounded-3xl glass p-5 hairline">
-            <div className="flex items-center justify-between">
-              <div className="text-[15px] font-medium">Soundscape</div>
-              <button onClick={() => (audio.current ? audio.stop() : audio.play(sound))} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium hover:bg-white/15" aria-label={audio.current ? 'Stop preview' : 'Preview soundscape'}>
-                {audio.current ? <><Pause size={12} className="fill-white" />Stop</> : <><Play size={12} className="fill-white" />Preview</>}
-                {audio.current && <Bars />}
+          <div>
+            <div className="mb-2 flex items-center justify-between px-1">
+              <span className="eyebrow">Atmosphere</span>
+              <button onClick={() => (audio.current ? audio.stop() : audio.play(sound))} className="flex items-center gap-1.5 text-[12px] font-medium text-ivory/85" aria-label={audio.current ? 'Stop preview' : 'Preview atmosphere'}>
+                {audio.current ? <><Pause size={12} className="fill-ivory" />Stop</> : <><Play size={12} className="fill-ivory" />Preview</>}{audio.current && <Bars />}
               </button>
             </div>
-            <div className="no-scrollbar -mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5">
+            <div className="no-scrollbar -mx-5 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
               {(Object.keys(SOUNDSCAPES) as SoundscapeId[]).map((s) => (
                 <button key={s} onClick={() => { setSound(s); if (audio.current) audio.play(s); }} className={`chip shrink-0 ${sound === s ? 'chip-active' : ''}`}>{SOUNDSCAPES[s].name}</button>
               ))}
             </div>
           </div>
 
-          {/* Intensity */}
-          <div className="rounded-3xl glass p-5 hairline">
-            <div className="mb-3 text-[15px] font-medium">Experience intensity</div>
+          <div>
+            <div className="mb-2 px-1 eyebrow">Intensity</div>
             <Segmented value={intensity} options={['gentle', 'balanced', 'vivid'] as const} onChange={setIntensity} labels={INTENSITY_LABEL} />
           </div>
 
-          {/* Protection */}
-          <div className="rounded-3xl glass p-5 hairline">
-            <div className="mb-1 flex items-center gap-2 text-[15px] font-medium"><Shield size={16} className="text-lumen" />Sleep protection</div>
-            <p className="mb-3 text-xs text-white/45">Your sleep always comes first. Simulated in this prototype.</p>
-            {[
-              ['wakeIfRestless', 'Pause everything if I seem restless'],
-              ['quietDuringDeep', 'Stay silent during deep sleep'],
-            ].map(([k, label]) => (
-              <div key={k} className="flex items-center justify-between gap-4 py-2.5 text-[14px]">
-                <span>{label}</span>
-                <Toggle label={label} on={p[k as 'wakeIfRestless']} onChange={(v) => setPref(k as 'wakeIfRestless', v)} />
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-4 py-2.5 text-[14px]">
-              <span>Fade audio after</span>
-              <div className="flex gap-1">
-                {[20, 45, 90].map((m) => (
-                  <button key={m} onClick={() => setPref('audioFadeMinutes', m)} className={`rounded-full px-3 py-1 text-xs ${p.audioFadeMinutes === m ? 'bg-white text-night-950' : 'bg-white/10'}`}>{m}m</button>
-                ))}
+          <div>
+            <div className="mb-2 px-1 eyebrow">Sleep protection</div>
+            <div className="divide-y divide-white/[0.06] overflow-hidden rounded-[18px] bg-surface/90 backdrop-blur-xl">
+              {([['wakeIfRestless', 'Pause if I seem restless'], ['quietDuringDeep', 'Silence during deep sleep']] as const).map(([k, label]) => (
+                <div key={k} className="flex items-center justify-between gap-4 px-4 py-3 text-[15px]">
+                  <span>{label}</span>
+                  <Toggle label={label} on={p[k]} onChange={(v) => setPref(k, v)} />
+                </div>
+              ))}
+              <div className="flex items-center justify-between gap-4 px-4 py-3 text-[15px]">
+                <span>Fade sound after</span>
+                <div className="flex gap-1">
+                  {[20, 45, 90].map((m) => <button key={m} onClick={() => setPref('audioFadeMinutes', m)} className={`rounded-full px-3 py-1 text-[12px] font-medium ${p.audioFadeMinutes === m ? 'bg-ivory text-black' : 'bg-white/[0.08] text-ink'}`}>{m}m</button>)}
+                </div>
               </div>
             </div>
           </div>
+
+          <button onClick={begin} className="btn-primary hidden h-14 w-full text-[16px] lg:inline-flex">Begin my night</button>
         </motion.div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-night-950 via-night-950/90 to-transparent px-5 pb-safe pt-10 lg:left-auto lg:right-0 lg:w-[540px] lg:bg-none lg:pr-[max(2rem,calc((100vw-72rem)/2+2rem))]">
-        <button onClick={begin} className="btn-primary mb-6 h-14 w-full text-[16px] shadow-[0_10px_50px_rgba(185,168,255,0.35)]">Begin my night</button>
+      <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black via-black/90 to-transparent px-5 pt-10 lg:hidden" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 18px)' }}>
+        <button onClick={begin} className="btn-primary h-14 w-full text-[16px]">Begin my night</button>
       </div>
 
-      <Sheet open={pairing} onClose={() => setPairing(false)} title="EIGHT One">
+      <Sheet open={pairing} onClose={() => setPairing(false)} title="">
         <PairingFlow onDone={() => setPairing(false)} />
       </Sheet>
     </div>

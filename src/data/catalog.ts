@@ -76,7 +76,7 @@ export const EXPERIENCES: Experience[] = [
     trailer: ['The desert breathes at night.', 'Two moons rising.', 'Walk without rhythm.'],
   },
   {
-    id: 'middleearth', title: 'Journey Through Middle-earth', franchise: 'The Lord of the Rings', kind: 'series', category: 'Blockbuster world',
+    id: 'middleearth', title: 'Middle-earth', franchise: 'The Lord of the Rings', kind: 'series', category: 'Blockbuster world',
     art: a('middleearth'), tagline: 'An ancient valley of waterfalls and golden light.',
     description: 'A multi-night journey across green valleys, carved stone cities and quiet forests. Each night picks up where your last one ended.',
     duration: 120, intensity: 'balanced', soundscape: 'forest', tags: ['Fantasy', 'Series', 'Epic'], illustrative: true,
@@ -116,7 +116,7 @@ export const EXPERIENCES: Experience[] = [
     id: 'forgotten-kingdom', title: 'The Forgotten Kingdom', kind: 'original', category: 'EIGHT Original',
     art: a('kingdom'), tagline: 'A kingdom asleep for a thousand years.',
     description: 'Explore the overgrown halls of a castle hidden in a mountain valley. Moonlight finds the throne room; ivy hides old stories waiting to be found.',
-    duration: 100, intensity: 'vivid', soundscape: 'forest', tags: ['Original', 'Adventure', 'Fantasy'],
+    duration: 100, intensity: 'vivid', soundscape: 'forest', tags: ['Original', 'Adventure', 'Series'],
     trailer: ['Some places wait for you.', 'The gates are open.', 'An EIGHT Original.'],
   },
   {
@@ -130,7 +130,7 @@ export const EXPERIENCES: Experience[] = [
     id: 'library-of-dreams', title: 'The Library of Dreams', kind: 'original', category: 'EIGHT Original',
     art: a('library'), tagline: 'Every book is a world. Choose one.',
     description: 'An infinite library spirals beneath a starry dome. Pull any book from the shelf and its story unfolds softly around you.',
-    duration: 110, intensity: 'balanced', soundscape: 'pad', tags: ['Original', 'Fantasy', 'Imagination'],
+    duration: 110, intensity: 'balanced', soundscape: 'pad', tags: ['Original', 'Fantasy', 'Series'],
     trailer: ['Every story ever told.', 'One for tonight.', 'An EIGHT Original.'],
   },
   {
@@ -175,10 +175,11 @@ export interface LiveEvent {
 
 export const LIVE_EVENTS: LiveEvent[] = [
   { id: 'ucl', title: 'Champions League Final', competition: 'UEFA Champions League', art: a('football'), venue: 'Illustrative fixture', offsetMinutes: -38, status: 'live', sport: 'Football', description: 'Fall asleep to the atmosphere of a European night. A gentle summary of the result could be prepared for the morning.' },
-  { id: 'f1', title: 'Night Race Grand Prix', competition: 'Formula 1', art: a('f1'), venue: 'Street circuit · illustrative', offsetMinutes: 95, status: 'upcoming', sport: 'Motorsport', description: 'Lights out while you sleep. Wake to a calm, spoiler-safe replay summary on your terms.' },
-  { id: 'wimbledon', title: 'Centre Court Final', competition: 'Wimbledon', art: a('tennis'), venue: 'Illustrative fixture', offsetMinutes: 60 * 13 + 20, status: 'upcoming', sport: 'Tennis', description: 'The rhythm of a rally, translated into something closer to a lullaby.' },
+  { id: 'f1', title: 'Under the Lights', competition: 'Formula 1', art: a('f1'), venue: 'Street circuit · illustrative', offsetMinutes: 95, status: 'upcoming', sport: 'Motorsport', description: 'Lights out while you sleep. Wake to a calm, spoiler-safe replay summary on your terms.' },
+  { id: 'wimbledon', title: 'Centre Court', competition: 'Wimbledon', art: a('tennis'), venue: 'Illustrative fixture', offsetMinutes: 60 * 13 + 20, status: 'upcoming', sport: 'Tennis', description: 'The rhythm of a rally, translated into something closer to a lullaby.' },
   { id: 'nba', title: 'NBA Finals · Game 7', competition: 'NBA Finals', art: a('basketball'), venue: 'Illustrative fixture', offsetMinutes: 60 * 26 + 5, status: 'upcoming', sport: 'Basketball', description: 'Tip-off is in the middle of your night. Sleep through it and wake to the story.' },
   { id: 'worldcup', title: 'World Cup Opening Night', competition: 'FIFA World Cup', art: a('worldcup'), venue: 'Illustrative fixture', offsetMinutes: 60 * 50 + 40, status: 'upcoming', sport: 'Football', description: 'The opening ceremony and first match, held gently in the background of your sleep.' },
+  { id: 'gala', title: 'Museum Late', competition: 'Cultural events', art: a('art'), venue: 'Illustrative event', offsetMinutes: 60 * 74, status: 'upcoming', sport: 'Culture', description: 'An after-hours opening night among the masters, translated into a hushed walk through moonlit galleries.' },
   { id: 'concert', title: 'Live from the Arena', competition: 'Live concerts', art: a('concert'), venue: 'Illustrative event', offsetMinutes: -12, status: 'live', sport: 'Music', description: 'The final encore, softened into a slow ambient rendering to carry you into sleep.' },
 ];
 
@@ -189,6 +190,7 @@ export interface Subject {
   native?: string;
   art: string;
   kind: 'language' | 'knowledge';
+  headline: string;
   level: string;
   unit: string;
   cards: LearnCard[];
@@ -197,53 +199,53 @@ export interface Subject {
 const opts = (answer: string, ...others: string[]) => [answer, ...others];
 
 export const SUBJECTS: Subject[] = [
-  { id: 'spanish', name: 'Spanish', native: 'Español', art: a('spain'), kind: 'language', level: 'A2', unit: 'Evenings in Seville', cards: [
+  { id: 'spanish', name: 'Spanish', headline: 'Learn Spanish in Barcelona', native: 'Español', art: a('spain'), kind: 'language', level: 'A2', unit: 'An Evening in Barcelona', cards: [
     { prompt: 'la luna', answer: 'the moon', options: opts('the moon', 'the night', 'the star', 'the sun') },
     { prompt: 'soñar', answer: 'to dream', options: opts('to dream', 'to sleep', 'to sing', 'to wake') },
     { prompt: 'la estrella', answer: 'the star', options: opts('the star', 'the street', 'the sea', 'the sky') },
     { prompt: 'tranquilo', answer: 'calm', options: opts('calm', 'tired', 'happy', 'quiet street') },
     { prompt: 'buenas noches', answer: 'good night', options: opts('good night', 'good morning', 'see you soon', 'thank you') },
   ] },
-  { id: 'french', name: 'French', native: 'Français', art: a('france'), kind: 'language', level: 'A1', unit: 'Paris at Dawn', cards: [
+  { id: 'french', name: 'French', headline: 'Practise French in Paris', native: 'Français', art: a('france'), kind: 'language', level: 'A1', unit: 'Paris at Dawn', cards: [
     { prompt: 'le rêve', answer: 'the dream', options: opts('the dream', 'the river', 'the king', 'the rain') },
     { prompt: 'doucement', answer: 'gently', options: opts('gently', 'quickly', 'sweetly', 'loudly') },
     { prompt: 'le ciel', answer: 'the sky', options: opts('the sky', 'the key', 'the sea', 'the cellar') },
     { prompt: 'la nuit', answer: 'the night', options: opts('the night', 'the cloud', 'the nose', 'the news') },
     { prompt: 'dormir', answer: 'to sleep', options: opts('to sleep', 'to dream', 'to door', 'to rest') },
   ] },
-  { id: 'italian', name: 'Italian', native: 'Italiano', art: a('italy'), kind: 'language', level: 'A1', unit: 'Florence at Sunset', cards: [
+  { id: 'italian', name: 'Italian', headline: 'Speak Italian in Florence', native: 'Italiano', art: a('italy'), kind: 'language', level: 'A1', unit: 'Florence at Sunset', cards: [
     { prompt: 'il tramonto', answer: 'the sunset', options: opts('the sunset', 'the tram', 'the tower', 'the sunrise') },
     { prompt: 'la stella', answer: 'the star', options: opts('the star', 'the street', 'the stairs', 'the stable') },
     { prompt: 'piano', answer: 'softly', options: opts('softly', 'piano', 'loudly', 'quickly') },
     { prompt: 'sognare', answer: 'to dream', options: opts('to dream', 'to sing', 'to know', 'to sleep') },
     { prompt: 'il mare', answer: 'the sea', options: opts('the sea', 'the mayor', 'the market', 'the mountain') },
   ] },
-  { id: 'japanese', name: 'Japanese', native: '日本語', art: a('japan'), kind: 'language', level: 'Beginner', unit: 'Spring by Mount Fuji', cards: [
+  { id: 'japanese', name: 'Japanese', headline: 'Japanese Beneath Mount Fuji', native: '日本語', art: a('japan'), kind: 'language', level: 'Beginner', unit: 'Spring by Mount Fuji', cards: [
     { prompt: '夢 (yume)', answer: 'dream', options: opts('dream', 'snow', 'mountain', 'night') },
     { prompt: '月 (tsuki)', answer: 'moon', options: opts('moon', 'tree', 'month', 'sun') },
     { prompt: '桜 (sakura)', answer: 'cherry blossom', options: opts('cherry blossom', 'river', 'temple', 'lantern') },
     { prompt: '静か (shizuka)', answer: 'quiet', options: opts('quiet', 'cold', 'fast', 'warm') },
     { prompt: 'おやすみ (oyasumi)', answer: 'good night', options: opts('good night', 'thank you', 'welcome', 'goodbye') },
   ] },
-  { id: 'history', name: 'History', art: a('history'), kind: 'knowledge', level: 'Unit 3', unit: 'Rome at Night', cards: [
+  { id: 'history', name: 'History', headline: 'Discover Ancient Rome', art: a('history'), kind: 'knowledge', level: 'Unit 3', unit: 'Ancient Rome by Night', cards: [
     { prompt: 'Traditional founding year of Rome', answer: '753 BC', options: opts('753 BC', '44 BC', '410 AD', '1066 AD') },
     { prompt: 'First emperor of Rome', answer: 'Augustus', options: opts('Augustus', 'Julius Caesar', 'Nero', 'Hadrian') },
     { prompt: 'Rome’s central public square', answer: 'The Forum', options: opts('The Forum', 'The Senate', 'The Colosseum', 'The Pantheon') },
     { prompt: 'Roman god of the sea', answer: 'Neptune', options: opts('Neptune', 'Mars', 'Mercury', 'Jupiter') },
   ] },
-  { id: 'science', name: 'Science', art: a('science'), kind: 'knowledge', level: 'Unit 2', unit: 'The Living Cell', cards: [
+  { id: 'science', name: 'Science', headline: 'Inside the Living Cell', art: a('science'), kind: 'knowledge', level: 'Unit 2', unit: 'The Living Cell', cards: [
     { prompt: 'Powerhouse of the cell', answer: 'Mitochondria', options: opts('Mitochondria', 'Nucleus', 'Ribosome', 'Golgi body') },
     { prompt: 'Shape of a DNA molecule', answer: 'Double helix', options: opts('Double helix', 'Single strand', 'Triple ring', 'Sphere') },
     { prompt: 'Sleep stage most linked to vivid dreams', answer: 'REM sleep', options: opts('REM sleep', 'Stage N1', 'Stage N2', 'Wakefulness') },
     { prompt: 'Hormone that rises in darkness', answer: 'Melatonin', options: opts('Melatonin', 'Adrenaline', 'Insulin', 'Cortisol') },
   ] },
-  { id: 'astronomy', name: 'Astronomy', art: a('astronomy'), kind: 'knowledge', level: 'Unit 1', unit: 'Our Galaxy', cards: [
+  { id: 'astronomy', name: 'Astronomy', headline: 'Explore the Solar System', art: a('astronomy'), kind: 'knowledge', level: 'Unit 1', unit: 'The Solar System', cards: [
     { prompt: 'Our galaxy', answer: 'The Milky Way', options: opts('The Milky Way', 'Andromeda', 'Triangulum', 'Sombrero') },
     { prompt: 'Closest star to the Sun', answer: 'Proxima Centauri', options: opts('Proxima Centauri', 'Sirius', 'Betelgeuse', 'Vega') },
     { prompt: 'Largest planet', answer: 'Jupiter', options: opts('Jupiter', 'Saturn', 'Neptune', 'Earth') },
     { prompt: 'Light from the Sun reaches Earth in about', answer: '8 minutes', options: opts('8 minutes', '8 seconds', '8 hours', '8 days') },
   ] },
-  { id: 'art', name: 'Art', art: a('art'), kind: 'knowledge', level: 'Unit 1', unit: 'Masters of Light', cards: [
+  { id: 'art', name: 'Art', headline: 'Masters of Light', art: a('art'), kind: 'knowledge', level: 'Unit 1', unit: 'Masters of Light', cards: [
     { prompt: 'Painted The Starry Night', answer: 'Vincent van Gogh', options: opts('Vincent van Gogh', 'Claude Monet', 'Rembrandt', 'Turner') },
     { prompt: 'Movement associated with Monet', answer: 'Impressionism', options: opts('Impressionism', 'Cubism', 'Baroque', 'Surrealism') },
     { prompt: 'Painted the Mona Lisa', answer: 'Leonardo da Vinci', options: opts('Leonardo da Vinci', 'Raphael', 'Michelangelo', 'Botticelli') },
@@ -253,7 +255,7 @@ export const SUBJECTS: Subject[] = [
 
 export function learnExperience(s: Subject): Experience {
   return {
-    id: `learn-${s.id}`, title: `${s.name}: ${s.unit}`, kind: 'learn', category: 'EIGHT Learn · overnight reinforcement',
+    id: `learn-${s.id}`, title: s.headline, kind: 'learn', category: 'EIGHT Learn · overnight reinforcement',
     art: s.art, tagline: 'Reinforce what you practised today.',
     description: `A quiet replay of the ${s.cards.length} items you practised this evening, designed around the concept of targeted memory reactivation. This session reinforces material you have already studied while awake. It does not attempt to teach new material during sleep.`,
     duration: 45, intensity: 'gentle', soundscape: 'pad', tags: ['Learn', s.name], trailer: ['Practise awake.', 'Reinforce overnight.', 'Recall in the morning.'],

@@ -19,7 +19,7 @@ export default function Membership() {
 
   return (
     <div>
-      <section className="relative overflow-hidden pt-[60px] lg:pt-0">
+      <section className="relative overflow-hidden pt-[60px] lg:pt-[80px]">
         <Img src={ART.moonclouds} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
         <div className="absolute inset-0 bg-gradient-to-b from-night-950/40 to-night-950" />
         <div className="relative mx-auto max-w-3xl px-5 py-14 text-center sm:py-20">
@@ -35,7 +35,7 @@ export default function Membership() {
           const current = state.tier === t.id;
           return (
             <motion.div key={t.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-              className={`relative flex flex-col rounded-3xl p-6 ${t.featured ? 'bg-gradient-to-b from-[#2a2260] to-night-850 ring-1 ring-lumen/40' : 'bg-white/[0.04] hairline'}`}>
+              className={`relative flex flex-col rounded-3xl p-6 ${t.featured ? 'bg-gradient-to-b from-[#1d1a16] to-night-850 ring-1 ring-lumen/40' : 'bg-white/[0.04] hairline'}`}>
               {t.featured && <div className="absolute -top-3 left-6 rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-night-950">Most loved</div>}
               <div className="text-[15px] font-medium">{t.name}</div>
               <div className="mt-1 text-[13px] text-white/50">{t.tagline}</div>

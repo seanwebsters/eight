@@ -14,9 +14,9 @@ export default function Profile() {
   const p = state.prefs;
 
   return (
-    <div className="mx-auto max-w-2xl px-5 pt-[84px] sm:px-8 lg:pt-2">
+    <div className="mx-auto max-w-2xl px-5 pt-[84px] sm:px-8 lg:pt-[104px]">
       <div className="flex items-center gap-4">
-        <div className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#8f7cf0] via-[#5b4bb8] to-[#1d1a4a] font-display text-4xl ring-1 ring-white/20">{state.name.slice(0, 1).toUpperCase()}</div>
+        <div className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#efe3d2] via-[#a8957c] to-[#3a332b] font-display text-4xl ring-1 ring-white/20">{state.name.slice(0, 1).toUpperCase()}</div>
         <div className="flex-1">
           <input value={state.name} onChange={(e) => set((s) => ({ ...s, name: e.target.value.slice(0, 24) || '' }))} onBlur={() => !state.name.trim() && set((s) => ({ ...s, name: 'Alex' }))}
             aria-label="Your name" className="w-full bg-transparent font-display text-[32px] leading-none outline-none" />

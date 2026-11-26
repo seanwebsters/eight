@@ -53,6 +53,14 @@ Tap the **Concept prototype** pill (top of the screen), or press <kbd>`</kbd> / 
 - **Dictation:** uses the browser's built-in speech recognition where available (Chrome, Safari).
 - **Persistence:** preferences, saves, creations, journal entries and nights are stored in `localStorage` (`eight.state.v1`).
 
+## Design system
+
+- **Colour:** pure black `#000`, near-black `#080808`, surface `#151515`, warm ivory text `#F5EFE6`, secondary `#A5A5A5`. Champagne `#E8D8C3` is reserved for primary actions, selection and brand moments. Artwork supplies the rest of the colour.
+- **Type:** SF Pro on Apple devices, with Inter and Inter Tight as the web fallback. Each experience also gets its own title treatment (`src/components/TitleTreatment.tsx`): wide light caps, extended sci-fi, Cinzel fantasy, condensed sport, or editorial serif.
+- **Components:** tokens are in `tailwind.config.js`, and buttons, chips and tags in `src/index.css` (components layer). The card family in `src/components/Cards.tsx` covers poster, landscape, wide feature, square, ranked Top 10 and grid tile.
+- **Navigation:** a floating iOS tab bar with a raised Create button on mobile, and a Netflix / Apple TV style top bar with expanding search on desktop.
+- **Motion:** spring transitions, parallax heroes and staged reveals. `prefers-reduced-motion` is respected.
+
 ## Stack
 
 React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide icons, React Router.

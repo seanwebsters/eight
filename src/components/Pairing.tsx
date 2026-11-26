@@ -1,99 +1,85 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Bluetooth } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ART } from '../data/art';
 import { Img } from './Img';
-import { Emblem } from './Logo';
 import { useStore } from '../state/store';
 
-type Step = 'intro' | 'searching' | 'found' | 'connecting' | 'fit' | 'done';
-const SENSORS = ['Frontal EEG · left', 'Frontal EEG · right', 'Heart rate (PPG)', 'Motion & position'];
+type Step = 'searching' | 'found' | 'connecting' | 'fit' | 'done';
+const SENSORS = ['Brow sensors', 'Heart rate', 'Motion', 'Audio'];
 
+/** AirPods-style pairing card. Every reading is simulated. */
 export function PairingFlow({ onDone, compact = false }: { onDone?: () => void; compact?: boolean }) {
   const { set } = useStore();
-  const [step, setStep] = useState<Step>('intro');
-  const [fit, setFit] = useState([0, 0, 0, 0]);
+  const [step, setStep] = useState<Step>('searching');
+  const [fit, setFit] = useState(0);
 
   useEffect(() => {
     let t: number | undefined;
-    if (step === 'searching') t = window.setTimeout(() => setStep('found'), 2200);
-    if (step === 'connecting') t = window.setTimeout(() => setStep('fit'), 1600);
+    if (step === 'searching') t = window.setTimeout(() => setStep('found'), 1300);
+    if (step === 'connecting') t = window.setTimeout(() => setStep('fit'), 1700);
     if (step === 'fit') {
-      const targets = [96, 91, 98, 100];
       let i = 0;
       const iv = window.setInterval(() => {
         i++;
-        setFit(targets.map((v, k) => Math.min(v, Math.round((v * i) / (14 + k * 3)))));
-        if (i > 26) { window.clearInterval(iv); setStep('done'); set((s) => ({ ...s, paired: true })); }
-      }, 70);
+        setFit(i);
+        if (i >= SENSORS.length) { window.clearInterval(iv); window.setTimeout(() => { setStep('done'); set((s) => ({ ...s, paired: true })); }, 500); }
+      }, 420);
       return () => window.clearInterval(iv);
     }
     return () => window.clearTimeout(t);
   }, [step, set]);
 
+  const ring = step === 'connecting';
   return (
-    <div className={`relative flex flex-col items-center text-center ${compact ? '' : 'min-h-[440px]'}`}>
-      <div className="relative mx-auto mb-6 grid aspect-square w-[240px] place-items-center sm:w-[280px]">
-        {(step === 'searching' || step === 'intro') && [0, 1, 2].map((i) => (
-          <motion.span key={i} className="absolute inset-0 rounded-full border border-lumen/40"
-            initial={{ scale: 0.4, opacity: 0 }} animate={step === 'searching' ? { scale: 1.1, opacity: [0, 0.7, 0] } : { scale: 0.4, opacity: 0 }}
-            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: 'easeOut' }} />
-        ))}
-        <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(150,130,255,0.25),transparent_65%)]" />
-        <div className="relative h-[70%] w-[70%] overflow-hidden rounded-full hairline">
-          <Img src={ART.device_hero} alt="EIGHT One wearable" className="h-full w-full scale-[1.55] object-cover" />
-        </div>
-        {step === 'done' && (
-          <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute bottom-4 right-6 grid h-12 w-12 place-items-center rounded-full bg-white text-night-950 shadow-xl">
-            <Check size={22} strokeWidth={2.5} />
-          </motion.div>
+    <div className={`flex flex-col items-center text-center ${compact ? '' : 'pb-2'}`}>
+      <div className="relative mx-auto mb-5 aspect-[16/10] w-full max-w-[340px]">
+        <motion.div animate={{ scale: step === 'searching' ? 0.94 : 1, opacity: step === 'searching' ? 0.6 : 1 }} transition={{ type: 'spring', damping: 20, stiffness: 120 }} className="absolute inset-0">
+          <Img src={ART.device_hero} alt="EIGHT One headband" className="h-full w-full object-cover [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_72%)]" />
+        </motion.div>
+        {ring && (
+          <svg className="absolute inset-0 m-auto h-[92%] w-[92%] -rotate-90" viewBox="0 0 100 100" aria-hidden>
+            <motion.circle cx="50" cy="50" r="46" fill="none" stroke="#E8D8C3" strokeWidth="0.8" strokeLinecap="round" strokeDasharray="289" initial={{ strokeDashoffset: 289 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
+          </svg>
         )}
+        <AnimatePresence>
+          {step === 'done' && (
+            <motion.div initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 14, stiffness: 260 }} className="absolute bottom-[8%] right-[18%] grid h-11 w-11 place-items-center rounded-full bg-champagne text-black shadow-xl">
+              <Check size={22} strokeWidth={2.6} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div key={step} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35 }} className="w-full max-w-sm">
-          {step === 'intro' && (
-            <>
-              <h3 className="font-display text-3xl">Pair EIGHT One</h3>
-              <p className="mt-2 text-sm text-white/60">Hold your headband close and press the emblem until it glows softly.</p>
-              <button className="btn-primary mt-6 w-full" onClick={() => setStep('searching')}><Bluetooth size={17} />Start pairing</button>
-            </>
-          )}
+        <motion.div key={step} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.28 }} className="w-full max-w-sm">
           {step === 'searching' && (
             <>
-              <h3 className="font-display text-3xl">Looking nearby…</h3>
-              <p className="mt-2 text-sm text-white/60">Searching for EIGHT One (simulated)</p>
+              <div className="text-[22px] font-semibold tracking-[-0.02em]">Looking for EIGHT One</div>
+              <p className="mt-1 text-[14px] text-ink">Hold your headband near this device.</p>
             </>
           )}
           {step === 'found' && (
             <>
-              <button onClick={() => setStep('connecting')} className="flex w-full items-center gap-4 rounded-2xl bg-white/[0.06] p-4 text-left hairline transition hover:bg-white/10">
-                <div className="grid h-11 w-11 place-items-center rounded-xl bg-night-700"><Emblem size={24} glow /></div>
-                <div className="flex-1">
-                  <div className="text-[15px] font-medium">EIGHT One</div>
-                  <div className="text-xs text-white/50">Midnight · 8A21 · simulated device</div>
-                </div>
-                <span className="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-night-950">Connect</span>
-              </button>
+              <div className="text-[22px] font-semibold tracking-[-0.02em]">EIGHT One</div>
+              <p className="mt-1 text-[14px] text-ink">Matte Black · nearby · simulated</p>
+              <button className="btn-primary mt-6 w-full" onClick={() => setStep('connecting')}>Connect</button>
             </>
           )}
           {step === 'connecting' && (
             <>
-              <h3 className="font-display text-3xl">Connecting…</h3>
-              <div className="mx-auto mt-5 h-[3px] w-48 overflow-hidden rounded-full bg-white/10">
-                <motion.div className="h-full bg-white" initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: 1.5, ease: 'easeInOut' }} />
-              </div>
+              <div className="text-[22px] font-semibold tracking-[-0.02em]">Connecting…</div>
+              <p className="mt-1 text-[14px] text-ink">Keep EIGHT One close.</p>
             </>
           )}
           {step === 'fit' && (
             <>
-              <h3 className="font-display text-3xl">Checking fit</h3>
-              <p className="mt-1 text-sm text-white/55">Sensor contact quality (simulated)</p>
-              <div className="mt-5 space-y-3 text-left">
+              <div className="text-[22px] font-semibold tracking-[-0.02em]">Checking fit</div>
+              <div className="mx-auto mt-4 grid max-w-[280px] grid-cols-2 gap-2 text-left">
                 {SENSORS.map((s, i) => (
-                  <div key={s}>
-                    <div className="mb-1 flex justify-between text-xs text-white/60"><span>{s}</span><span>{fit[i]}%</span></div>
-                    <div className="h-[3px] overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-lumen to-white transition-all" style={{ width: `${fit[i]}%` }} /></div>
+                  <div key={s} className="flex items-center gap-2 rounded-xl bg-white/[0.06] px-3 py-2.5 text-[13px]">
+                    <span className={`grid h-4 w-4 place-items-center rounded-full transition ${i < fit ? 'bg-champagne text-black' : 'border border-white/25'}`}>{i < fit && <Check size={10} strokeWidth={3} />}</span>
+                    {s}
                   </div>
                 ))}
               </div>
@@ -101,9 +87,10 @@ export function PairingFlow({ onDone, compact = false }: { onDone?: () => void; 
           )}
           {step === 'done' && (
             <>
-              <h3 className="font-display text-3xl">EIGHT One is ready</h3>
-              <p className="mt-2 text-sm text-white/60">Great fit. Battery 86%. Sleep sensing ready. All readings are simulated for this prototype.</p>
-              {onDone && <button className="btn-primary mt-6 w-full" onClick={onDone}>Continue</button>}
+              <div className="text-[22px] font-semibold tracking-[-0.02em]">Connected</div>
+              <p className="mt-1 text-[14px] text-ink">Great fit · 86% battery · sleep sensing ready</p>
+              <p className="mt-1 text-[11px] text-ink/70">All readings are simulated.</p>
+              {onDone && <button className="btn-primary mt-6 w-full" onClick={onDone}>Done</button>}
             </>
           )}
         </motion.div>
