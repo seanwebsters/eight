@@ -20,6 +20,8 @@ export interface Experience {
   illustrative?: boolean;
   trailer: string[];
   focus?: string; // object-position for hero crops
+  /** Supplied key art with the title baked in. When present, our own title text is not overlaid on it. */
+  keyArt?: { wide?: string; poster?: string; heroMobile?: string; widePos?: string };
 }
 
 export const SOUNDSCAPES: Record<SoundscapeId, { name: string; blurb: string }> = {
@@ -42,7 +44,7 @@ export const EXPERIENCES: Experience[] = [
   // ——— Illustrative future licensing concepts ———
   {
     id: 'pandora', title: 'A Night on Pandora', franchise: 'Avatar', kind: 'film', category: 'Blockbuster world',
-    art: a('pandora'), tagline: 'Drift through a forest that glows when you breathe.',
+    art: '/art/pandora_clean.webp', keyArt: { wide: '/art/key_avatar_wide.webp', widePos: '14% 50%' }, tagline: 'Drift through a forest that glows when you breathe.',
     description: 'Wander a bioluminescent rainforest where every footstep lights the moss beneath you. Floating seeds drift like slow snow, rivers hum, and the canopy pulses gently with the rhythm of your own breathing.',
     duration: 95, intensity: 'balanced', soundscape: 'forest', tags: ['Fantasy', 'Nature', 'Wonder'], illustrative: true,
     trailer: ['The forest is listening.', 'Every breath, a new light.', 'Tonight, you belong here.'],
@@ -76,16 +78,18 @@ export const EXPERIENCES: Experience[] = [
     trailer: ['The desert breathes at night.', 'Two moons rising.', 'Walk without rhythm.'],
   },
   {
-    id: 'middleearth', title: 'Middle-earth', franchise: 'The Lord of the Rings', kind: 'series', category: 'Blockbuster world',
-    art: a('middleearth'), tagline: 'An ancient valley of waterfalls and golden light.',
-    description: 'A multi-night journey across green valleys, carved stone cities and quiet forests. Each night picks up where your last one ended.',
+    id: 'middleearth', title: 'A Night in Rivendell', franchise: 'The Lord of the Rings', kind: 'series', category: 'Blockbuster world',
+    art: '/art/middleearth_clean.webp', keyArt: { wide: '/art/key_lotr_wide.webp', poster: '/art/key_lotr_poster.webp', heroMobile: '/art/key_lotr_poster_rivendell.webp', widePos: '12% 50%' },
+    tagline: 'Autumn in the Last Homely House, where every waterfall sings you to sleep.',
+    description: 'Rest in the elven valley as golden light fades over the waterfalls. A multi-night journey through Middle-earth that picks up wherever your last night ended.',
     duration: 120, intensity: 'balanced', soundscape: 'forest', tags: ['Fantasy', 'Series', 'Epic'], illustrative: true,
     trailer: ['Not all who wander are lost.', 'Night one of seven.', 'The road goes ever on.'],
   },
   {
-    id: 'starwars', title: 'A Galaxy Far Away', franchise: 'Star Wars', kind: 'series', category: 'Blockbuster world',
-    art: a('starwars'), tagline: 'Cross a nebula aboard your own silver starship.',
-    description: 'Pilot a quiet starship through glowing nebulae and past distant ringed worlds. A gentle space odyssey across eight nights.',
+    id: 'starwars', title: 'A Night on Tatooine', franchise: 'Star Wars', kind: 'series', category: 'Blockbuster world',
+    art: '/art/starwars_clean.webp', keyArt: { wide: '/art/key_starwars_wide.webp', widePos: '14% 50%' },
+    tagline: 'Watch the twin suns set over a quiet desert, then drift off beneath its stars.',
+    description: 'Sit on a warm ridge as two suns sink into the dunes and the desert cools to silence. A gentle space odyssey that continues across eight nights.',
     duration: 105, intensity: 'vivid', soundscape: 'space', tags: ['Sci-fi', 'Series', 'Space'], illustrative: true,
     trailer: ['A long time ago...', 'The stars are calling.', 'Your journey begins tonight.'],
   },

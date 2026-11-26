@@ -44,10 +44,10 @@ export function ExperienceCard({ e, variant = 'landscape', badge, progress, to, 
         <span aria-hidden className={`relative z-0 -mr-4 shrink-0 select-none text-right font-display text-[112px] font-bold leading-[0.78] tracking-[-0.08em] text-black sm:text-[140px] ${rank === 10 ? 'w-[86px] sm:w-[112px]' : 'w-[52px] sm:w-[68px]'}`}
           style={{ WebkitTextStroke: '1.5px rgba(242,244,250,0.5)' }}>{rank}</span>
         <div className="relative z-10 aspect-[2/3] w-[30vw] shrink-0 overflow-hidden sm:w-[150px] lg:w-[160px] rounded-[12px] bg-surface shadow-[0_10px_30px_rgba(3,5,12,0.6)]">
-          <Img src={e.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+          <Img src={e.keyArt?.poster ?? e.art} alt={e.keyArt?.poster ? e.title : ''} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+          {!e.keyArt?.poster && <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />}
           <Saved id={e.id} />
-          <div className="absolute inset-x-2.5 bottom-2.5"><TitleTreatment e={e} size="xs" /></div>
+          {!e.keyArt?.poster && <div className="absolute inset-x-2.5 bottom-2.5"><TitleTreatment e={e} size="xs" /></div>}
         </div>
       </Link>
     );
@@ -57,13 +57,26 @@ export function ExperienceCard({ e, variant = 'landscape', badge, progress, to, 
     return (
       <Link to={href} className={base}>
         <div className="relative aspect-[2/3] overflow-hidden rounded-[14px] bg-surface">
-          <Img src={e.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" style={{ objectPosition: '50% 40%' }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/5 to-transparent" />
+          <Img src={e.keyArt?.poster ?? e.art} alt={e.keyArt?.poster ? e.title : ''} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" style={{ objectPosition: '50% 40%' }} />
+          {!e.keyArt?.poster && <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/5 to-transparent" />}
           {badge && <div className="absolute left-2 top-2">{badge}</div>}
           <Saved id={e.id} />
-          <div className="absolute inset-x-3 bottom-3"><TitleTreatment e={e} size="sm" /></div>
+          {!e.keyArt?.poster && <div className="absolute inset-x-3 bottom-3"><TitleTreatment e={e} size="sm" /></div>}
         </div>
         {e.illustrative && <div className="mt-1.5 truncate px-0.5 text-[10px] text-ink/70">{e.franchise} · concept</div>}
+      </Link>
+    );
+  }
+
+  if (variant === 'wide' && e.keyArt?.wide) {
+    return (
+      <Link to={href} className={base}>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-surface sm:aspect-[16/9]">
+          <Img src={e.keyArt.wide} alt={e.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-[1200ms] group-hover:scale-[1.03]" style={{ objectPosition: e.keyArt.widePos }} />
+          {badge && <div className="absolute left-4 top-4">{badge}</div>}
+          <Saved id={e.id} />
+        </div>
+        <div className="mt-2 px-0.5"><div className="truncate text-[13px] text-ink">{e.tagline}</div></div>
       </Link>
     );
   }
@@ -91,7 +104,7 @@ export function ExperienceCard({ e, variant = 'landscape', badge, progress, to, 
   return (
     <Link to={href} className={base}>
       <div className={`relative ${aspect} overflow-hidden rounded-[14px] bg-surface`}>
-        <Img src={e.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+        <Img src={variant !== 'square' && e.keyArt?.wide ? e.keyArt.wide : e.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" style={variant !== 'square' && e.keyArt?.wide ? { objectPosition: e.keyArt.widePos } : undefined} />
         {badge && <div className="absolute left-2 top-2">{badge}</div>}
         <Saved id={e.id} />
         {progress !== undefined && (

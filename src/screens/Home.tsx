@@ -7,6 +7,7 @@ import { useStore } from '../state/store';
 import { CreatedBadge, ExperienceCard, Rail } from '../components/Cards';
 import { Img } from '../components/Img';
 import { TitleTreatment } from '../components/TitleTreatment';
+import { HeroArt } from '../components/HeroArt';
 import { useCountdown, fmtCountdown, clock, eventTime } from '../lib/time';
 import { Ring } from './Learn';
 import { ART } from '../data/art';
@@ -23,7 +24,7 @@ export function Particles({ count = 14 }: { count?: number }) {
 }
 
 const byId = (id: string) => EXPERIENCES.find((e) => e.id === id)!;
-const FEATURED = ['pandora', 'city-above-clouds', 'interstellar', 'midnight-kyoto', 'hogwarts'];
+const FEATURED = ['pandora', 'middleearth', 'starwars', 'city-above-clouds', 'midnight-kyoto'];
 const TABS = ['For You', 'Movies', 'Series', 'Live', 'Learn', 'Worlds'] as const;
 type Tab = (typeof TABS)[number];
 
@@ -91,22 +92,19 @@ function Hero() {
       <motion.div className="absolute inset-0" style={{ y }}>
         <AnimatePresence initial={false}>
           <motion.div key={f.id} className="absolute inset-0" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}>
-            <Img src={f.art} alt="" className="absolute inset-0 h-full w-full object-cover kenburns" />
+            <HeroArt e={f} />
           </motion.div>
         </AnimatePresence>
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/20" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent" />
-      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/20 to-transparent lg:block" />
 
       <motion.div style={{ opacity: fade }} className="absolute inset-x-0 bottom-0 px-5 pb-5 sm:px-8 lg:px-14 lg:pb-16">
         <AnimatePresence mode="wait">
           <motion.div key={f.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="max-w-[640px]">
-            <TitleTreatment e={f} size="xl" />
-            <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+            {f.keyArt ? <h2 className="sr-only">{f.title}</h2> : <TitleTreatment e={f} size="xl" />}
+            <div className={`${f.keyArt ? '' : 'mt-3.5'} flex flex-wrap items-center gap-1.5`}>
               {chips.map((c) => <span key={c} className="tag">{c}</span>)}
             </div>
-            <p className="mt-3 hidden max-w-md text-[15px] leading-relaxed text-ivory/75 lg:block">{f.tagline}</p>
+            {!f.keyArt && <p className="mt-3 hidden max-w-md text-[15px] leading-relaxed text-ivory/75 lg:block">{f.tagline}</p>}
           </motion.div>
         </AnimatePresence>
         <div className="mt-5 flex items-center gap-2.5">
@@ -118,7 +116,7 @@ function Hero() {
           <div className="ml-auto hidden items-center gap-2 lg:flex">
             {items.map((x, k) => (
               <button key={x.id} onClick={() => setI(k)} aria-label={`Show ${x.title}`} className={`relative h-[52px] w-[92px] overflow-hidden rounded-[10px] transition duration-500 ${k === i ? 'ring-2 ring-ivory' : 'opacity-50 hover:opacity-90'}`}>
-                <Img src={x.art} alt="" className="h-full w-full object-cover" />
+                <Img src={x.keyArt?.wide ?? x.art} alt="" className="h-full w-full object-cover" style={x.keyArt?.widePos ? { objectPosition: x.keyArt.widePos } : undefined} />
               </button>
             ))}
           </div>

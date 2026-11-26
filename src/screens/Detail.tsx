@@ -7,6 +7,7 @@ import { useStore } from '../state/store';
 import { Img } from '../components/Img';
 import { ExperienceCard, Rail } from '../components/Cards';
 import { TitleTreatment } from '../components/TitleTreatment';
+import { HeroArt } from '../components/HeroArt';
 import { Segmented } from '../components/Toggle';
 import { Wordmark } from '../components/Logo';
 import { ambient } from '../lib/audio';
@@ -55,20 +56,26 @@ export default function Detail() {
   return (
     <div>
       <section className="relative h-[72svh] min-h-[540px] overflow-hidden lg:h-[86vh]">
-        <motion.div className="absolute inset-0" style={{ y, scale }}>
-          <Img src={e.art} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/30" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black to-transparent" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-black/80 via-black/25 to-transparent lg:block" />
+        {e.keyArt ? (
+          <HeroArt e={e} reserve="bottom-[214px] lg:bottom-[206px]" />
+        ) : (
+          <>
+            <motion.div className="absolute inset-0" style={{ y, scale }}>
+              <Img src={e.art} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            </motion.div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/30" />
+            <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black to-transparent" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-black/80 via-black/25 to-transparent lg:block" />
+          </>
+        )}
         <button onClick={() => (window.history.length > 2 ? nav(-1) : nav('/'))} aria-label="Back" className="btn-icon absolute left-5 top-[calc(env(safe-area-inset-top)+72px)] h-10 w-10 lg:left-14 lg:top-[92px]">
           <ArrowLeft size={18} />
         </button>
 
         <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-8 lg:px-14 lg:pb-14">
           <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">{e.franchise ? `${e.franchise} · illustrative concept` : e.category}</div>
-          <div className="max-w-[720px]"><TitleTreatment e={e} size="xl" /></div>
-          <p className="mt-3 max-w-lg text-[15px] leading-snug text-ivory/80 sm:text-[17px]">{e.tagline}</p>
+          {e.keyArt ? <h1 className="sr-only">{e.title}</h1> : <div className="max-w-[720px]"><TitleTreatment e={e} size="xl" /></div>}
+          <p className={`${e.keyArt ? '' : 'mt-3'} max-w-lg text-[15px] leading-snug text-ivory/80 sm:text-[17px]`}>{e.tagline}</p>
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
             <span className="tag">{e.duration} min</span>
             <span className="tag">{INTENSITY_LABEL[intensity]}</span>

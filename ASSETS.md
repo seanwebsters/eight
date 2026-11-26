@@ -61,6 +61,21 @@ Every image in the app lives in `public/art/` as a 1600px WebP. All artwork is o
 | `replay_3.webp` | Morning Replay interpretation | Impressionistic dreamlike painting, soft brushstrokes, flying over a city of lanterns at night, surreal and joyful, muted indigo and amber |
 | `replay_4.webp` | Morning Replay interpretation | Impressionistic dreamlike painting, soft brushstrokes, a forest where trees are made of light and a staircase climbs into the sky, surreal, muted teal and violet |
 
+## Supplied franchise key art
+
+Provided by the project owner for the illustrative licensing concepts (titles are baked into the images, so the app does not overlay its own title on them):
+
+| File | Used for |
+|---|---|
+| `key_avatar_wide.webp` | Avatar · A Night on Pandora: hero, detail and landscape cards |
+| `key_starwars_wide.webp` | Star Wars · A Night on Tatooine: hero, detail and landscape cards |
+| `key_lotr_wide.webp` | The Lord of the Rings · A Night in Rivendell: desktop hero, detail and landscape cards |
+| `key_lotr_poster.webp` | LOTR poster cards |
+| `key_lotr_poster_rivendell.webp` | LOTR mobile hero |
+| `pandora_clean.webp`, `starwars_clean.webp`, `middleearth_clean.webp` | Title-free crops of the above, for backgrounds and posters that carry app text |
+
+These depict trademarked logos and characters. Keep the repository private, or remove them, before sharing it outside the pitch.
+
 ## EIGHT One renders
 
 The current `device_hero`, `device_pillow` and `device_case` images are the original midnight-blue renders, recoloured to matte-black knit with a soft moonlight emblem by `scripts/recolour-device.py`. The prompts in `assets.json` describe the intended matte-black renders; generating them natively (and a macro emblem detail shot) is the top item on the wish-list below.
