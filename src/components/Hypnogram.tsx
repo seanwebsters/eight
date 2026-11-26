@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { STAGE_NAMES } from '../lib/sleep';
 
-const COLORS = ['#7d7d7d', '#E8D8C3', '#9c8f7d', '#4f483f'];
+const COLORS = ['#646d86', '#D9E2F8', '#7f90c4', '#34416a'];
 
 /** Simulated sleep-stage timeline. One sample per 10 minutes. */
 export function Hypnogram({ stages, start = '23:10', compact = false }: { stages: number[]; start?: string; compact?: boolean }) {

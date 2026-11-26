@@ -63,7 +63,7 @@ Every image in the app lives in `public/art/` as a 1600px WebP. All artwork is o
 
 ## EIGHT One renders
 
-The current `device_hero`, `device_pillow` and `device_case` images are the original midnight-blue renders, recoloured to matte-black knit with a champagne emblem by `scripts/recolour-device.py`. The prompts in `assets.json` describe the intended matte-black renders; generating them natively (and a macro emblem detail shot) is the top item on the wish-list below.
+The current `device_hero`, `device_pillow` and `device_case` images are the original midnight-blue renders, recoloured to matte-black knit with a soft moonlight emblem by `scripts/recolour-device.py`. The prompts in `assets.json` describe the intended matte-black renders; generating them natively (and a macro emblem detail shot) is the top item on the wish-list below.
 
 ## Regenerating
 
@@ -75,7 +75,7 @@ python3 scripts/optimise-assets.py raw-assets
 ## Additional imagery that would elevate the prototype
 
 - Short looping video plates (5–8s) for the home hero and trailers, replacing Ken Burns motion on stills.
-- Native matte-black EIGHT One renders with a champagne emblem, including a macro emblem detail.
+- Native matte-black EIGHT One renders with a soft moonlight emblem, including a macro emblem detail.
 - A Barcelona scene for Learn Spanish (it currently uses the Seville plaza image) and a New Year’s Eve harbour scene for cultural events.
 - A true 3D/turntable render set of EIGHT One (front, side, back, on-head) from industrial design CAD.
 - Portrait (9:16) crops of key originals for full-screen mobile heroes.

@@ -42,8 +42,8 @@ export function ExperienceCard({ e, variant = 'landscape', badge, progress, to, 
     return (
       <Link to={href} className={`${base} flex items-end`}>
         <span aria-hidden className={`relative z-0 -mr-4 shrink-0 select-none text-right font-display text-[112px] font-bold leading-[0.78] tracking-[-0.08em] text-black sm:text-[140px] ${rank === 10 ? 'w-[86px] sm:w-[112px]' : 'w-[52px] sm:w-[68px]'}`}
-          style={{ WebkitTextStroke: '1.5px rgba(245,239,230,0.5)' }}>{rank}</span>
-        <div className="relative z-10 aspect-[2/3] w-[30vw] shrink-0 overflow-hidden sm:w-[150px] lg:w-[160px] rounded-[12px] bg-surface shadow-[0_10px_30px_rgba(0,0,0,0.6)]">
+          style={{ WebkitTextStroke: '1.5px rgba(242,244,250,0.5)' }}>{rank}</span>
+        <div className="relative z-10 aspect-[2/3] w-[30vw] shrink-0 overflow-hidden sm:w-[150px] lg:w-[160px] rounded-[12px] bg-surface shadow-[0_10px_30px_rgba(3,5,12,0.6)]">
           <Img src={e.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
           <Saved id={e.id} />

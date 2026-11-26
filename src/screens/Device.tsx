@@ -143,7 +143,7 @@ const FEATURES = [
   ['Matte-black knit', 'Breathable, washable and cut to vanish against the pillow.'],
   ['Four-channel EEG (concept)', 'Dry-contact sensors along the brow, designed to sense sleep stages.'],
   ['Bone-conduction audio', 'Sound only you can hear, with nothing in your ears.'],
-  ['A quiet emblem', 'A champagne figure eight that dims to nothing as you drift off.'],
+  ['A quiet emblem', 'A soft moonlit figure eight that dims to nothing as you drift off.'],
   ['Two nights per charge', 'Rest it on its sculpted dock in the morning.'],
   ['Private by design', 'Sleep data stays on your device unless you choose otherwise.'],
 ];
@@ -178,7 +178,7 @@ export function DeviceShop() {
           <div>
             <div className="eyebrow text-champagne">Concept hardware</div>
             <h1 className="mt-2 text-[40px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[56px]">Designed to disappear.</h1>
-            <p className="mt-4 text-[16px] leading-relaxed text-ivory/75">A soft, sensor-lined headband in matte-black knit, with a quiet champagne emblem and nothing to remember once you’re asleep.</p>
+            <p className="mt-4 text-[16px] leading-relaxed text-ivory/75">A soft, sensor-lined headband in matte-black knit, with a soft moonlit emblem and nothing to remember once you’re asleep.</p>
             <div className="mt-7 flex items-center gap-3">
               <div className="text-[34px] font-semibold tracking-[-0.03em]">{price}</div>
               <div className="flex rounded-full bg-white/[0.07] p-0.5 text-[12px]">

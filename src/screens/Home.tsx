@@ -207,7 +207,7 @@ function SubjectSquare({ id }: { id: string }) {
       <div className="relative aspect-square overflow-hidden rounded-[14px] bg-surface">
         <Img src={s.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-        <div className="absolute bottom-3 left-3 font-cormorant text-[24px] font-semibold leading-none">{s.native ?? s.name}</div>
+        <div className="absolute bottom-3 left-3 font-display text-[19px] leading-none">{s.native ?? s.name}</div>
         {p && <div className="absolute right-2 top-2"><Ring value={p.mastered / 60} size={30} stroke={2.5}><span className="text-[9px]">{p.mastered}</span></Ring></div>}
       </div>
       <div className="mt-2 px-0.5"><div className="truncate text-[14px] font-medium">{s.headline}</div><div className="text-[12px] text-ink">{s.kind === 'language' ? `${s.level} · ${s.cards.length} phrases tonight` : s.unit}</div></div>
@@ -241,7 +241,7 @@ export function LiveCard({ ev, wide = false }: { ev: LiveEvent; wide?: boolean }
       <div className="relative aspect-video overflow-hidden rounded-[14px] bg-surface">
         <Img src={ev.art} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-        <div className="absolute bottom-2.5 left-3 right-3 font-bebas text-[26px] leading-none tracking-[0.02em]">{ev.title}</div>
+        <div className="absolute bottom-2.5 left-3 right-3 text-[17px] font-semibold leading-tight tracking-[-0.01em]">{ev.title}</div>
       </div>
       <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
         <span className="truncate text-[12px] text-ink">{ev.competition}</span>

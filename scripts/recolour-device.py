@@ -1,4 +1,4 @@
-"""Recolour the original midnight-blue EIGHT One renders to matte black with a champagne emblem.
+"""Recolour the original midnight-blue EIGHT One renders to matte black with a soft moonlight emblem.
 Usage: python3 scripts/recolour-device.py raw-assets
 (Used when new renders could not be generated; see ASSETS.md.)"""
 import sys, numpy as np
@@ -18,7 +18,7 @@ for n in ['device_hero', 'device_pillow', 'device_case']:
     neutral = np.stack([lum, lum, lum], -1) * np.array([1.03, 1.0, 0.96])
     out = neutral * 0.62 * bluish + (im * 0.5 + neutral * 0.5) * (1 - bluish)
     e = (glow ** 1.2)[..., None]
-    out = out * (1 - e * 0.9) + np.array([0.91, 0.85, 0.76]) * np.clip(lum, 0.55, 1)[..., None] * e * 0.9
+    out = out * (1 - e * 0.9) + np.array([0.86, 0.89, 0.97]) * np.clip(lum, 0.55, 1)[..., None] * e * 0.9
     o = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8))
     o = o.resize((1600, round(o.height * 1600 / o.width)), Image.LANCZOS)
     o.save(f'public/art/{n}.webp', 'WEBP', quality=78, method=6)

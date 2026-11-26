@@ -14,8 +14,8 @@ export function Ring({ value, size = 56, stroke = 4, children }: { value: number
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(245,239,230,0.14)" strokeWidth={stroke} fill="none" />
-        <motion.circle cx={size / 2} cy={size / 2} r={r} stroke="#E8D8C3" strokeWidth={stroke} fill="none" strokeLinecap="round"
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(242,244,250,0.14)" strokeWidth={stroke} fill="none" />
+        <motion.circle cx={size / 2} cy={size / 2} r={r} stroke="#D9E2F8" strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c * (1 - Math.min(1, value)) }} transition={{ duration: 1.2, ease: 'easeOut' }} />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-xs font-medium">{children}</div>
@@ -136,7 +136,7 @@ export function Quiz({ subject, onDone, count, title }: { subject: Subject; onDo
       <div className="mt-2 flex gap-1">{cards.map((_, k) => <span key={k} className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${k < i + (picked ? 1 : 0) ? 'bg-champagne' : 'bg-white/12 bg-white/[0.12]'}`} />)}</div>
       <AnimatePresence mode="wait">
         <motion.div key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}>
-          <div className={`py-10 text-center leading-tight ${subject.kind === 'language' ? 'font-cormorant text-[44px] font-semibold sm:text-[56px]' : 'text-[24px] font-semibold tracking-[-0.02em] sm:text-[30px]'}`}>{c.prompt}</div>
+          <div className={`py-10 text-center leading-tight ${subject.kind === 'language' ? 'font-display text-[38px] sm:text-[50px]' : 'text-[24px] font-semibold tracking-[-0.02em] sm:text-[30px]'}`}>{c.prompt}</div>
           <div className="grid gap-2 sm:grid-cols-2">
             {c.options.map((o) => {
               const st = !picked ? '' : o === c.answer ? 'bg-champagne text-black' : o === picked ? 'bg-[#ff453a]/20 text-ivory' : 'opacity-35';
@@ -200,7 +200,7 @@ export function LearnSubject() {
             <div className="mt-3 divide-y divide-white/[0.06] overflow-hidden rounded-[18px] bg-surface">
               {s.cards.map((c) => (
                 <div key={c.prompt} className="flex items-baseline justify-between gap-4 px-4 py-3.5">
-                  <span className={s.kind === 'language' ? 'font-cormorant text-[21px] font-semibold' : 'text-[15px]'}>{c.prompt}</span><span className="text-right text-[14px] text-ink">{c.answer}</span>
+                  <span className={s.kind === 'language' ? 'text-[17px] font-medium' : 'text-[15px]'}>{c.prompt}</span><span className="text-right text-[14px] text-ink">{c.answer}</span>
                 </div>
               ))}
             </div>

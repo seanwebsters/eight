@@ -42,7 +42,7 @@ export default function Live() {
             <span className="flex items-center gap-1.5 rounded-md bg-[#ff453a] px-2 py-[3px] text-white"><span className="live-dot h-1.5 w-1.5 rounded-full bg-white" />LIVE</span>
             <span className="text-ivory/80">{hero.competition}</span>
           </div>
-          <h1 className="mt-3 font-bebas text-[64px] leading-[0.88] tracking-[0.01em] sm:text-[96px]">{hero.title}</h1>
+          <h1 className="mt-3 font-display text-[40px] leading-[1.04] sm:text-[60px]">{hero.title}</h1>
           <Scoreline />
           <div className="mt-5 flex gap-2.5">
             <button className="btn-primary flex-1 sm:flex-none sm:px-8" onClick={() => setSel(hero)}><Play size={16} className="fill-black" />Sleep to this</button>
@@ -141,8 +141,8 @@ function ScheduleSheet({ ev, onClose }: { ev: LiveEvent | null; onClose: () => v
         <>
           <div className="relative -mx-6 mb-5 h-40 overflow-hidden">
             <Img src={ev.art} alt="" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] to-transparent" />
-            <div className="absolute bottom-3 left-6 font-bebas text-[40px] leading-none">{ev.title}</div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] to-transparent" />
+            <div className="absolute bottom-3 left-6 font-display text-[26px] leading-tight">{ev.title}</div>
           </div>
           <div className="space-y-2">
             {MODES.map((m) => (

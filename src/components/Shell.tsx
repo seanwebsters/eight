@@ -24,7 +24,7 @@ export function DeviceIndicator({ compact = false }: { compact?: boolean }) {
 export function Avatar({ size = 34 }: { size?: number }) {
   const { state } = useStore();
   return (
-    <span className="grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#efe3d2] via-[#b9a58a] to-[#4a4036] font-semibold text-black" style={{ width: size, height: size, fontSize: size * 0.4 }}>
+    <span className="grid shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#dfe7fb] via-[#8193c9] to-[#27345c] font-semibold text-black" style={{ width: size, height: size, fontSize: size * 0.4 }}>
       {state.name.slice(0, 1).toUpperCase()}
     </span>
   );
@@ -131,12 +131,12 @@ function TabBar() {
   const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
   return (
     <nav aria-label="Primary" className="fixed inset-x-3 z-50 lg:hidden" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 10px)' }}>
-      <div className="mx-auto flex h-[64px] max-w-md items-center justify-around rounded-[32px] bg-[#141414]/80 px-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.6)] ring-[0.5px] ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
+      <div className="mx-auto flex h-[64px] max-w-md items-center justify-around rounded-[32px] bg-[#0E1424]/80 px-1.5 shadow-[0_12px_40px_rgba(3,5,12,0.6)] ring-[0.5px] ring-white/10 backdrop-blur-2xl backdrop-saturate-150">
         {TABS.map(({ to, label, icon: Icon, center }) => {
           const active = isActive(to);
           if (center) {
             return (
-              <NavLink key={to} to={to} aria-label={label} aria-current={active ? 'page' : undefined} className="press relative -mt-1 grid h-12 w-12 place-items-center rounded-full bg-champagne text-black shadow-[0_6px_20px_rgba(232,216,195,0.25)]">
+              <NavLink key={to} to={to} aria-label={label} aria-current={active ? 'page' : undefined} className="press relative -mt-1 grid h-12 w-12 place-items-center rounded-full bg-champagne text-black shadow-[0_6px_20px_rgba(217,226,248,0.25)]">
                 <Icon size={21} strokeWidth={2} />
               </NavLink>
             );

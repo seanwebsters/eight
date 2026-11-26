@@ -18,7 +18,7 @@ const MOODS = ['Peaceful', 'Wondrous', 'Nostalgic', 'Joyful', 'Strange', 'Uneasy
 /** Morning Replay poster: an artistic interpretation of the user's words, set like a film one-sheet. */
 export function DreamPoster({ art, title, text, by, inspired, date, className = '' }: { art: string; title: string; text: string; by: string; inspired?: string; date: string; className?: string }) {
   return (
-    <div className={`relative aspect-[2/3] overflow-hidden rounded-[18px] bg-night-900 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ${className}`}>
+    <div className={`relative aspect-[2/3] overflow-hidden rounded-[18px] bg-night-900 shadow-[0_30px_80px_-20px_rgba(3,5,12,0.9)] ${className}`}>
       <motion.img src={art} alt="Artistic interpretation of a dream description" className="absolute inset-0 h-full w-full object-cover" initial={{ scale: 1.15, filter: 'blur(14px)' }} animate={{ scale: 1, filter: 'blur(0px)' }} transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }} />
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/95" />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 text-[9px] font-semibold uppercase tracking-[0.28em] text-ivory/75">
@@ -26,10 +26,10 @@ export function DreamPoster({ art, title, text, by, inspired, date, className = 
       </div>
       <div className="absolute inset-x-0 bottom-0 p-5 text-center">
         <div className="text-[10px] font-medium uppercase tracking-[0.32em] text-champagne">A dream by {by}</div>
-        <div className="mt-2 font-cormorant text-[40px] font-semibold leading-[0.95] text-ivory text-balance">{title}</div>
+        <div className="mt-2 font-display text-[32px] leading-[1.04] text-ivory text-balance">{title}</div>
         <p className="mx-auto mt-3 line-clamp-3 max-w-[90%] text-[12px] italic leading-relaxed text-ivory/70">“{text}”</p>
         <div className="mx-auto mt-4 h-px w-12 bg-ivory/25" />
-        <div className="mt-3 font-bebas text-[11px] leading-[1.35] tracking-[0.16em] text-ivory/55">
+        <div className="mt-3 text-[9px] uppercase leading-[1.5] tracking-[0.16em] text-ivory/55">
           {inspired && <>Inspired by {inspired} · </>}Directed by your memory · Artistic interpretation, not a recording
         </div>
       </div>
@@ -93,7 +93,7 @@ export default function Morning() {
     <div>
       <section className="relative h-[58svh] min-h-[440px] overflow-hidden lg:h-[70vh]">
         <Img src={exp.art} alt="" className="absolute inset-0 h-full w-full object-cover kenburns" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#E8D8C3]/20 via-transparent to-transparent mix-blend-soft-light" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#D9E2F8]/20 via-transparent to-transparent mix-blend-soft-light" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/10" />
         <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-8 lg:px-14 lg:pb-12">
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
@@ -154,7 +154,7 @@ export default function Morning() {
                 <Img src={art.art} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25 blur-xl" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
                   <Wordmark size="sm" showBy={false} />
-                  <div className="mt-5 font-cormorant text-[30px] font-semibold leading-tight">Your poster will appear here</div>
+                  <div className="mt-5 font-display text-[22px] leading-tight">Your poster will appear here</div>
                   <p className="mt-2 text-[13px] text-ink">Describe your dream, then create your Morning Replay.</p>
                 </div>
               </motion.div>

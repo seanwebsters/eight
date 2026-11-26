@@ -39,7 +39,7 @@ export function PairingFlow({ onDone, compact = false }: { onDone?: () => void; 
         </motion.div>
         {ring && (
           <svg className="absolute inset-0 m-auto h-[92%] w-[92%] -rotate-90" viewBox="0 0 100 100" aria-hidden>
-            <motion.circle cx="50" cy="50" r="46" fill="none" stroke="#E8D8C3" strokeWidth="0.8" strokeLinecap="round" strokeDasharray="289" initial={{ strokeDashoffset: 289 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
+            <motion.circle cx="50" cy="50" r="46" fill="none" stroke="#D9E2F8" strokeWidth="0.8" strokeLinecap="round" strokeDasharray="289" initial={{ strokeDashoffset: 289 }} animate={{ strokeDashoffset: 0 }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
           </svg>
         )}
         <AnimatePresence>

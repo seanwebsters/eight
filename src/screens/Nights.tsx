@@ -111,7 +111,7 @@ function NightDetail({ n }: { n: Night }) {
     <div>
       <div className="relative -mx-6 h-44 overflow-hidden">
         <Img src={n.art} alt="" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e0e] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] to-transparent" />
         <div className="absolute bottom-3 left-6 text-[24px] font-semibold tracking-[-0.02em]">{n.title}</div>
       </div>
       <div className="mt-4 flex items-center justify-between text-[14px]"><span>{fmtDuration(n.minutes)} in bed</span><SimTag /></div>
@@ -185,7 +185,7 @@ function Dreams() {
               {j.image ? <Img src={j.image} alt="Morning Replay interpretation" loading="lazy" className="h-[120px] w-[80px] shrink-0 rounded-[8px] object-cover sm:h-[150px] sm:w-[100px]" /> : <div className="h-[120px] w-[80px] shrink-0 rounded-[8px] bg-surface sm:h-[150px] sm:w-[100px]" />}
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-cormorant text-[26px] font-semibold leading-none">{j.title}</h3>
+                  <h3 className="font-display text-[20px] leading-tight">{j.title}</h3>
                   <button aria-label="Delete entry" onClick={() => { set((s) => ({ ...s, journal: s.journal.filter((x) => x.id !== j.id) })); toast('Entry deleted'); }} className="text-ink/60 opacity-0 transition hover:text-ivory group-hover:opacity-100 max-lg:opacity-100"><Trash2 size={14} /></button>
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-ink">

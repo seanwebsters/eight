@@ -159,7 +159,7 @@ function Trailer({ open, e, sound, onClose, onTonight }: { open: boolean; e: Exp
             <AnimatePresence mode="wait">
               {!done ? (
                 <motion.p key={line} initial={{ opacity: 0, y: 8, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(8px)' }} transition={{ duration: 1.2 }}
-                  className="font-brand text-[22px] font-light uppercase tracking-[0.24em] text-ivory sm:text-[30px]">{lines[line]}</motion.p>
+                  className="font-display text-[26px] font-medium text-ivory sm:text-[36px]">{lines[line]}</motion.p>
               ) : (
                 <motion.div key="end" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }} className="flex flex-col items-center">
                   <Wordmark size="md" />

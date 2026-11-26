@@ -73,7 +73,7 @@ export default function Bedtime() {
         initial={{ opacity: 0.85, scale: 1.05, filter: 'blur(0px)' }}
         animate={{ opacity: stage === 0 ? 0.5 : stage === 1 ? 0.18 : 0.04, scale: 1.18, filter: `blur(${stage * 4}px)` }}
         transition={{ duration: stage === 0 ? 6 : 10, ease: 'easeInOut' }} />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.85)_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,5,12,0.85)_70%)]" />
 
       {/* top status */}
       <motion.div animate={{ opacity: stage === 4 ? 0.35 : 0.7 }} className="absolute inset-x-0 top-0 flex items-center justify-between px-6 pt-[calc(env(safe-area-inset-top)+36px)] text-[12px] text-white/70">
@@ -89,7 +89,7 @@ export default function Bedtime() {
           transition={breathing ? { duration: 10, times: [0, 0.4, 0.5, 1], repeat: Infinity, ease: 'easeInOut' } : { duration: 3 }}
           className="relative"
         >
-          <div className="absolute inset-0 -m-10 rounded-full bg-[radial-gradient(circle,rgba(232,216,195,0.12),transparent_70%)] blur-xl" />
+          <div className="absolute inset-0 -m-10 rounded-full bg-[radial-gradient(circle,rgba(217,226,248,0.12),transparent_70%)] blur-xl" />
           <Emblem size={120} glow stroke={1.8} />
         </motion.div>
 
@@ -171,12 +171,12 @@ function Wave({ amp }: { amp: number }) {
     <div className="h-full w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)]">
       <motion.div className="h-full" animate={{ scaleY: amp / 14 }} transition={{ duration: 3 }}>
         <svg viewBox="0 0 400 64" preserveAspectRatio="none" className="h-full w-[200%] animate-[wave_10s_linear_infinite]">
-          <path d={path(0)} fill="none" stroke="#F1E6D7" strokeWidth="1.5" vectorEffect="non-scaling-stroke" transform="scale(0.5 1)" />
+          <path d={path(0)} fill="none" stroke="#E9EEFB" strokeWidth="1.5" vectorEffect="non-scaling-stroke" transform="scale(0.5 1)" />
         </svg>
       </motion.div>
       <motion.div className="-mt-16 h-full opacity-40" animate={{ scaleY: amp / 18 }} transition={{ duration: 3 }}>
         <svg viewBox="0 0 400 64" preserveAspectRatio="none" className="h-full w-[200%] animate-[wave_16s_linear_infinite]">
-          <path d={path(1.3)} fill="none" stroke="#E8D8C3" strokeWidth="1" vectorEffect="non-scaling-stroke" transform="scale(0.5 1)" />
+          <path d={path(1.3)} fill="none" stroke="#D9E2F8" strokeWidth="1" vectorEffect="non-scaling-stroke" transform="scale(0.5 1)" />
         </svg>
       </motion.div>
     </div>
