@@ -11,6 +11,7 @@ body {
   letter-spacing: -0.006em;
   overscroll-behavior-y: none;
 }
+button svg, a svg { flex-shrink: 0; }
 ::selection { background: rgba(185, 168, 255, 0.35); }
 
 @layer utilities {

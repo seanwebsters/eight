@@ -53,11 +53,11 @@ export default function Onboarding() {
           <motion.div key={i} className="flex flex-1 flex-col" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             {i === 0 && (
               <div className="flex flex-1 flex-col items-center justify-center text-center">
-                <Emblem size={96} glow draw stroke={2.2} />
+                <Emblem size={110} glow draw />
                 <motion.div initial={{ opacity: 0, letterSpacing: '0.8em' }} animate={{ opacity: 1, letterSpacing: '0em' }} transition={{ delay: 0.9, duration: 1.8 }} className="mt-10">
                   <Wordmark size="xl" />
                 </motion.div>
-                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mt-6 font-display text-[28px] text-white/75 sm:text-3xl">A whole other eight hours.</motion.p>
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mt-7 font-brand text-[18px] font-light tracking-[0.08em] text-white/75 sm:text-[22px]">A whole other eight hours.</motion.p>
               </div>
             )}
             {i === 1 && (

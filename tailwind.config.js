@@ -11,9 +11,10 @@ export default {
       },
       fontFamily: {
         sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'Inter', 'system-ui', 'sans-serif'],
+        brand: ['Montserrat', 'Inter', 'sans-serif'],
         display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
       },
-      letterSpacing: { brand: '0.42em' },
+      letterSpacing: { brand: '0.5em' },
       screens: { xs: '400px' },
     },
   },

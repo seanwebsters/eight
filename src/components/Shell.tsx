@@ -67,7 +67,7 @@ export function TopBar() {
     <header className={`fixed left-0 right-0 top-0 z-40 pt-safe transition-colors duration-500 lg:hidden ${scrolled ? 'glass-strong shadow-[0_1px_0_rgba(255,255,255,0.06)]' : 'bg-gradient-to-b from-night-950/70 to-transparent'}`}>
       <div className="mt-2 flex h-[60px] items-center justify-between px-5 sm:px-8">
         <Link to="/" className="flex items-center gap-2.5" aria-label="EIGHT by Calm home">
-          <Emblem size={24} />
+          <Emblem size={26} glow />
           <Wordmark size="sm" />
         </Link>
         <div className="flex items-center gap-2.5">
@@ -157,8 +157,8 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="lg:py-6 lg:pl-[92px] lg:pr-6">
           <div className="lg:flex lg:min-h-[calc(100vh-48px)] lg:rounded-[36px] lg:border lg:border-white/[0.09] lg:bg-[#0b0d20]/75 lg:shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] lg:backdrop-blur-3xl">
             {/* Desktop sidebar */}
-            <aside className="sticky top-6 hidden h-[calc(100vh-48px)] w-[260px] shrink-0 flex-col overflow-y-auto no-scrollbar border-r border-white/[0.06] px-5 py-7 lg:flex">
-              <Link to="/" className="mb-9 flex items-center gap-3 px-3">
+            <aside className="sticky top-6 hidden h-[calc(100vh-48px)] w-[272px] shrink-0 flex-col overflow-y-auto no-scrollbar border-r border-white/[0.06] px-5 py-7 lg:flex">
+              <Link to="/" className="mb-9 flex items-center gap-3 px-2" aria-label="EIGHT by Calm home">
                 <Emblem size={28} glow />
                 <Wordmark size="md" />
               </Link>
