@@ -196,7 +196,7 @@ function Hero() {
         <Particles />
         <div className="absolute inset-x-0 top-[96px] px-5 sm:px-8 lg:hidden">
           <div className="eyebrow">{greeting()}, {state.name}</div>
-          <h1 className="mt-2 max-w-[14ch] font-display text-[38px] leading-[1.02] text-balance sm:text-5xl">What will you experience tonight?</h1>
+          <h1 className="mt-2 max-w-[14ch] font-display text-[30px] leading-[1.02] text-balance sm:text-5xl">What will you experience tonight?</h1>
         </div>
         <div className="absolute inset-x-0 bottom-0 px-5 pb-7 sm:px-8 lg:px-12 lg:pb-12">
           <AnimatePresence mode="wait">
@@ -206,7 +206,7 @@ function Hero() {
                 {f.illustrative && <Pill>Illustrative concept</Pill>}
               </div>
               {f.franchise && <div className="mt-4 text-[11px] font-medium uppercase tracking-[0.24em] text-white/60">{f.franchise}</div>}
-              <h2 className={`${f.franchise ? 'mt-1' : 'mt-4'} font-display text-[46px] leading-[0.98] sm:text-6xl lg:text-[76px]`}>{f.title}</h2>
+              <h2 className={`${f.franchise ? 'mt-1' : 'mt-4'} font-display text-[36px] leading-[1.02] sm:text-5xl lg:text-[60px]`}>{f.title}</h2>
               <div className="mt-3 flex flex-wrap items-center gap-x-2 text-[13px] text-white/60">
                 <span>{f.duration} min</span><span className="text-white/25">·</span><span>{INTENSITY_LABEL[f.intensity]}</span><span className="text-white/25">·</span><span>{f.tags.slice(0, 2).join(', ')}</span>
               </div>

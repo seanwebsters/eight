@@ -31,7 +31,7 @@ export default function Live() {
     <div className="pt-[76px] lg:pt-2">
       <div className="px-5 sm:px-8 lg:px-8">
         <div className="flex items-center gap-3">
-          <h1 className="font-display text-[44px] leading-none sm:text-6xl">EIGHT Live</h1>
+          <h1 className="font-display text-[34px] leading-none sm:text-5xl">EIGHT Live</h1>
         </div>
         <p className="mt-2 max-w-xl text-[14px] text-white/55">Plan your sleep around the moments that matter. Schedules and live indicators are simulated for this prototype.</p>
       </div>
@@ -42,7 +42,7 @@ export default function Live() {
           <div className="absolute inset-0 bg-gradient-to-t from-night-950 via-night-950/30 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
             <div className="flex gap-2"><LiveBadge label="Live now · simulated" /><Pill>{hero.competition}</Pill></div>
-            <h2 className="mt-3 font-display text-[40px] leading-none sm:text-6xl">{hero.title}</h2>
+            <h2 className="mt-3 font-display text-[32px] leading-none sm:text-5xl">{hero.title}</h2>
             <p className="mt-2 max-w-lg text-[14px] text-white/70">{hero.description}</p>
             <div className="mt-5 flex gap-2.5">
               <button className="btn-primary" onClick={() => setSel(hero)}><Moon size={16} className="fill-night-950" />Sleep to this</button>

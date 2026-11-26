@@ -75,7 +75,7 @@ export default function Morning() {
         <div className="absolute inset-x-0 bottom-0 px-5 pb-8 sm:px-8 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.2 }}>
             <div className="eyebrow text-dawn/90">Good morning, {state.name}</div>
-            <h1 className="mt-3 max-w-3xl font-display text-[46px] leading-[1] text-balance sm:text-7xl">Good morning. Where did you go last night?</h1>
+            <h1 className="mt-3 max-w-3xl font-display text-[36px] leading-[1.04] text-balance sm:text-6xl">Good morning. Where did you go last night?</h1>
           </motion.div>
         </div>
       </section>
@@ -85,9 +85,9 @@ export default function Morning() {
         <div className="card p-5 sm:p-6 lg:row-span-2">
           <div className="flex items-center justify-between"><div className="text-[15px] font-medium">Your night</div><SimTag /></div>
           <div className="mt-5 grid grid-cols-3 gap-3">
-            <div><div className="font-display text-[32px] leading-none sm:text-[40px]">{fmtDuration(asleep)}</div><div className="mt-1 text-xs text-white/45">asleep</div></div>
-            <div><div className="font-display text-[32px] leading-none sm:text-[40px]">{score}</div><div className="mt-1 text-xs text-white/45">sleep score</div></div>
-            <div><div className="font-display text-[32px] leading-none sm:text-[40px]">{bedtime}</div><div className="mt-1 text-xs text-white/45">fell asleep</div></div>
+            <div><div className="whitespace-nowrap font-display text-[26px] leading-none sm:text-[34px]">{fmtDuration(asleep)}</div><div className="mt-1 text-xs text-white/45">asleep</div></div>
+            <div><div className="whitespace-nowrap font-display text-[26px] leading-none sm:text-[34px]">{score}</div><div className="mt-1 text-xs text-white/45">sleep score</div></div>
+            <div><div className="whitespace-nowrap font-display text-[26px] leading-none sm:text-[34px]">{bedtime}</div><div className="mt-1 text-xs text-white/45">fell asleep</div></div>
           </div>
           <div className="mt-7"><Hypnogram stages={night.stages} start={bedtime} /></div>
           <div className="mt-5 grid grid-cols-4 gap-2">
@@ -188,7 +188,7 @@ export default function Morning() {
                 <motion.img src={art.art} alt="" className="absolute inset-0 h-full w-full object-cover" initial={{ opacity: 0, filter: 'blur(50px)', scale: 1.3 }} animate={{ opacity: 0.6, filter: 'blur(18px)', scale: 1.1 }} transition={{ duration: 3 }} />
                 <div className="relative text-center">
                   <div className="pulse-soft mx-auto w-fit"><Emblem size={56} glow /></div>
-                  <div className="mt-5 font-display text-2xl italic">Painting your recollection…</div>
+                  <div className="mt-5 font-display text-2xl">Painting your recollection…</div>
                 </div>
               </motion.div>
             )}
@@ -202,7 +202,7 @@ export default function Morning() {
                 <div className="p-6">
                   <div className="eyebrow text-lumen">Morning Replay</div>
                   <h3 className="mt-1 font-display text-4xl">{art.title}</h3>
-                  <p className="mt-3 font-display text-lg italic leading-relaxed text-white/70">“{text.trim()}”</p>
+                  <p className="mt-3 font-display text-lg leading-relaxed text-white/70">“{text.trim()}”</p>
                   <p className="mt-4 rounded-2xl bg-white/[0.04] p-3 text-xs leading-relaxed text-white/50">This image is an artistic interpretation of your written description, drawn from a curated library. It is not a recording or reconstruction of your actual dream.</p>
                   <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                     <button className="btn-primary flex-1" disabled={saved} onClick={() => save(true)}>{saved ? <><Check size={16} />Saved privately</> : 'Save to my dreams'}</button>

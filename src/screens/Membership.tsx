@@ -24,7 +24,7 @@ export default function Membership() {
         <div className="absolute inset-0 bg-gradient-to-b from-night-950/40 to-night-950" />
         <div className="relative mx-auto max-w-3xl px-5 py-14 text-center sm:py-20">
           <div className="eyebrow">Membership</div>
-          <h1 className="mt-3 font-display text-[52px] leading-[0.98] text-balance sm:text-7xl">Choose your nights.</h1>
+          <h1 className="mt-3 font-display text-[40px] leading-[1.02] text-balance sm:text-6xl">Choose your nights.</h1>
           <p className="mx-auto mt-4 max-w-md text-[15px] text-white/60">Illustrative pricing for a future product. Checkout is simulated and no payment is taken.</p>
           {state.tier !== 'none' && <div className="mt-5 inline-flex rounded-full bg-white/10 px-4 py-1.5 text-[13px] hairline">Current plan: {TIERS.find((t) => t.id === state.tier)?.name}</div>}
         </div>

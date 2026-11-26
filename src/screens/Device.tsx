@@ -42,7 +42,7 @@ export default function Device() {
         <div className="relative mx-auto max-w-5xl px-5 sm:px-8">
           <div className="pt-6 text-center">
             <div className="eyebrow">Your wearable</div>
-            <h1 className="mt-2 font-display text-[52px] leading-none sm:text-7xl">EIGHT One</h1>
+            <h1 className="mt-2 font-display text-[40px] leading-none sm:text-6xl">EIGHT One</h1>
             <div className="mt-3 flex items-center justify-center gap-2 text-[14px] text-white/65">
               <span className={`h-2 w-2 rounded-full ${p ? 'bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.9)]' : 'bg-white/30'}`} />
               {p ? 'Connected' : 'Not connected'} <SimTag />
@@ -171,7 +171,7 @@ export function DeviceShop() {
           </div>
           <div>
             <div className="eyebrow">Concept hardware</div>
-            <h1 className="mt-2 font-display text-[52px] leading-[0.98] sm:text-7xl">Designed to disappear.</h1>
+            <h1 className="mt-2 font-display text-[40px] leading-[1.02] sm:text-6xl">Designed to disappear.</h1>
             <p className="mt-4 text-[16px] leading-relaxed text-white/65">EIGHT One is a soft, sensor-lined headband imagined for a whole other eight hours. Midnight-blue knit, an illuminated emblem, and nothing to remember once you’re asleep.</p>
             <div className="mt-6 flex items-baseline gap-3">
               <div className="font-display text-5xl">{price}</div>

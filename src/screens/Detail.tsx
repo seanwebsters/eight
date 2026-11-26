@@ -55,7 +55,7 @@ export default function Detail() {
             {e.illustrative && <Pill>Illustrative concept</Pill>}
           </div>
           {e.franchise && <div className="mt-4 text-[11px] font-medium uppercase tracking-[0.24em] text-white/60">{e.franchise}</div>}
-          <h1 className="mt-1 max-w-3xl font-display text-[48px] leading-[0.98] text-balance sm:text-6xl lg:text-7xl">{e.title}</h1>
+          <h1 className="mt-1 max-w-3xl font-display text-[38px] leading-[1.02] text-balance sm:text-5xl lg:text-6xl">{e.title}</h1>
           <p className="mt-3 max-w-xl text-[15px] text-white/70">{e.tagline}</p>
         </div>
       </section>
@@ -148,11 +148,11 @@ function Trailer({ open, e, sound, onClose, onTonight }: { open: boolean; e: Exp
             <AnimatePresence mode="wait">
               {!done ? (
                 <motion.p key={line} initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, filter: 'blur(8px)' }} transition={{ duration: 1.2 }}
-                  className="font-display text-4xl italic text-white sm:text-6xl">{lines[line]}</motion.p>
+                  className="font-display text-4xl text-white sm:text-5xl">{lines[line]}</motion.p>
               ) : (
                 <motion.div key="end" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }}>
                   <Wordmark size="lg" />
-                  <h2 className="mt-6 font-display text-5xl sm:text-7xl">{e.title}</h2>
+                  <h2 className="mt-6 font-display text-5xl sm:text-6xl">{e.title}</h2>
                   <button className="btn-primary mt-8" onClick={onTonight}>Experience tonight</button>
                 </motion.div>
               )}

@@ -27,12 +27,12 @@ export function Emblem({ size = 28, glow = false, draw = false, className = '', 
 }
 
 export function Wordmark({ size = 'md', showBy = true }: { size?: 'sm' | 'md' | 'lg' | 'xl'; showBy?: boolean }) {
-  const t = { sm: 'text-[13px]', md: 'text-[15px]', lg: 'text-2xl', xl: 'text-5xl sm:text-6xl' }[size];
+  const t = { sm: 'text-[13px]', md: 'text-[15px]', lg: 'text-2xl', xl: 'text-5xl sm:text-5xl' }[size];
   const b = { sm: 'text-[9px]', md: 'text-[10px]', lg: 'text-xs', xl: 'text-sm' }[size];
   return (
     <span className="inline-flex items-baseline gap-2 select-none">
-      <span className={`${t} font-medium tracking-brand text-white`} style={{ marginRight: '-0.42em' }}>EIGHT</span>
-      {showBy && <span className={`${b} font-display italic text-white/55 tracking-wide`}>by Calm</span>}
+      <span className={`${t} font-semibold tracking-brand text-white`} style={{ marginRight: '-0.42em' }}>EIGHT</span>
+      {showBy && <span className={`${b} font-medium text-white/50 tracking-normal`}>by Calm</span>}
     </span>
   );
 }

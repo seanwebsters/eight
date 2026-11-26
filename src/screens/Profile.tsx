@@ -19,7 +19,7 @@ export default function Profile() {
         <div className="grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#8f7cf0] via-[#5b4bb8] to-[#1d1a4a] font-display text-4xl ring-1 ring-white/20">{state.name.slice(0, 1).toUpperCase()}</div>
         <div className="flex-1">
           <input value={state.name} onChange={(e) => set((s) => ({ ...s, name: e.target.value.slice(0, 24) || '' }))} onBlur={() => !state.name.trim() && set((s) => ({ ...s, name: 'Alex' }))}
-            aria-label="Your name" className="w-full bg-transparent font-display text-[40px] leading-none outline-none" />
+            aria-label="Your name" className="w-full bg-transparent font-display text-[32px] leading-none outline-none" />
           <div className="mt-1 text-[13px] text-white/50">{TIER_NAME[state.tier]} · {state.nights.length} nights</div>
         </div>
       </div>

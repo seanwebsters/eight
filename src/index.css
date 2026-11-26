@@ -7,7 +7,8 @@ html, body { background: #04050d; }
 body {
   @apply text-white font-sans antialiased;
   -webkit-tap-highlight-color: transparent;
-  font-feature-settings: 'ss01', 'cv11';
+  font-feature-settings: 'cv11', 'ss03';
+  letter-spacing: -0.006em;
   overscroll-behavior-y: none;
 }
 ::selection { background: rgba(185, 168, 255, 0.35); }
@@ -29,6 +30,7 @@ body {
   }
   .hairline { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
   .text-balance { text-wrap: balance; }
+  .font-display { font-weight: 650; letter-spacing: -0.032em; }
   .eyebrow { @apply text-[11px] uppercase tracking-[0.22em] text-white/50 font-medium; }
 }
 

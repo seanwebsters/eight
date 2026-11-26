@@ -53,7 +53,7 @@ export default function Explore() {
 
   return (
     <div className="px-5 pt-[84px] sm:px-8 lg:px-8 lg:pt-2">
-      <h1 className="font-display text-[44px] leading-none sm:text-6xl">Explore</h1>
+      <h1 className="font-display text-[34px] leading-none sm:text-5xl">Explore</h1>
       <p className="mt-2 text-[14px] text-white/50">{EXPERIENCES.length + state.created.length + LIVE_EVENTS.length + SUBJECTS.length} experiences for the sleeping mind</p>
 
       <div className="relative mt-6 max-w-2xl lg:hidden">

@@ -49,7 +49,7 @@ export default function Learn() {
   const total = Object.values(state.learn).reduce((a, p) => a + p.mastered, 0);
   return (
     <div className="px-5 pt-[84px] sm:px-8 lg:px-8 lg:pt-2">
-      <h1 className="font-display text-[44px] leading-none sm:text-6xl">EIGHT Learn</h1>
+      <h1 className="font-display text-[34px] leading-none sm:text-5xl">EIGHT Learn</h1>
       <p className="mt-2 max-w-xl text-[14px] text-white/55">Practise for five minutes before bed. Reinforce overnight. Recall in the morning.</p>
 
       <div className="mt-6 grid grid-cols-3 gap-2.5 lg:max-w-2xl">
@@ -130,7 +130,7 @@ export function Quiz({ subject, onDone, count, title }: { subject: Subject; onDo
       <div className="mt-2 h-[3px] overflow-hidden rounded-full bg-white/10"><motion.div className="h-full bg-white" animate={{ width: `${((i + (picked ? 1 : 0)) / cards.length) * 100}%` }} /></div>
       <AnimatePresence mode="wait">
         <motion.div key={i} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.3 }}>
-          <div className="py-10 text-center font-display text-[40px] leading-tight sm:text-5xl">{c.prompt}</div>
+          <div className="py-10 text-center font-display text-[32px] leading-tight sm:text-5xl">{c.prompt}</div>
           <div className="grid gap-2 sm:grid-cols-2">
             {c.options.map((o) => {
               const state = !picked ? '' : o === c.answer ? 'bg-emerald-400/20 ring-1 ring-emerald-300/70' : o === picked ? 'bg-[#ff4d6d]/15 ring-1 ring-[#ff8da1]/60' : 'opacity-40';
@@ -171,8 +171,8 @@ export function LearnSubject() {
         <button onClick={() => nav('/learn')} aria-label="Back" className="absolute left-5 top-[84px] lg:top-6 grid h-10 w-10 place-items-center rounded-full glass hairline sm:left-8 lg:left-8"><ArrowLeft size={18} /></button>
         <div className="absolute bottom-6 left-5 right-5 sm:left-8 lg:left-8">
           <Pill>{s.level} · {s.unit}</Pill>
-          <h1 className="mt-3 font-display text-[52px] leading-none sm:text-7xl">{s.name}</h1>
-          {s.native && <div className="mt-1 font-display text-2xl italic text-white/60">{s.native}</div>}
+          <h1 className="mt-3 font-display text-[40px] leading-none sm:text-6xl">{s.name}</h1>
+          {s.native && <div className="mt-1 font-display text-2xl text-white/60">{s.native}</div>}
         </div>
       </section>
 

@@ -54,7 +54,7 @@ export default function Tonight() {
           <button onClick={() => { audio.stop(); nav(-1); }} className="mt-9 flex items-center gap-1 text-[14px] text-white/70 hover:text-white lg:absolute lg:top-6"><ChevronLeft size={18} />Back</button>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="pt-[22vh] lg:pt-0">
             <div className="eyebrow">Tonight’s experience</div>
-            <h1 className="mt-3 font-display text-[52px] leading-[0.96] text-balance sm:text-7xl">{e.title}</h1>
+            <h1 className="mt-3 font-display text-[40px] leading-[1.02] text-balance sm:text-6xl">{e.title}</h1>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/65">{e.tagline}</p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/60">
               <span className="flex items-center gap-1.5"><Clock size={14} />{e.duration} min guided, then rest</span>

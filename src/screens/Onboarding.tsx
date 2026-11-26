@@ -57,19 +57,19 @@ export default function Onboarding() {
                 <motion.div initial={{ opacity: 0, letterSpacing: '0.8em' }} animate={{ opacity: 1, letterSpacing: '0em' }} transition={{ delay: 0.9, duration: 1.8 }} className="mt-10">
                   <Wordmark size="xl" />
                 </motion.div>
-                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mt-6 font-display text-[28px] italic text-white/75 sm:text-3xl">A whole other eight hours.</motion.p>
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mt-6 font-display text-[28px] text-white/75 sm:text-3xl">A whole other eight hours.</motion.p>
               </div>
             )}
             {i === 1 && (
               <div className="flex flex-1 flex-col justify-end pb-10">
                 <div className="eyebrow mb-4">Every night, ~8 hours</div>
-                <h1 className="font-display text-[44px] leading-[1.02] text-balance sm:text-6xl">What if closing your eyes opened another world?</h1>
+                <h1 className="font-display text-[34px] leading-[1.02] text-balance sm:text-5xl">What if closing your eyes opened another world?</h1>
                 <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">We spend a third of our lives asleep. EIGHT imagines a future where that time could become the most extraordinary part of your day.</p>
               </div>
             )}
             {i === 2 && (
               <div className="flex flex-1 flex-col pt-24 pb-6">
-                <h1 className="font-display text-[40px] leading-[1.03] text-balance sm:text-5xl">Choose what you’d love to experience.</h1>
+                <h1 className="font-display text-[32px] leading-[1.03] text-balance sm:text-5xl">Choose what you’d love to experience.</h1>
                 <p className="mt-3 text-[14px] text-white/55">Pick as many as you like. We’ll shape tonight around them.</p>
                 <div className="mt-7 grid grid-cols-2 gap-2.5 overflow-y-auto no-scrollbar">
                   {INTERESTS.map((it, k) => {
@@ -100,7 +100,7 @@ export default function Onboarding() {
                 <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}>
                   <Emblem size={64} glow />
                 </motion.div>
-                <h1 className="mt-8 font-display text-[52px] leading-none sm:text-7xl">Welcome to EIGHT.</h1>
+                <h1 className="mt-8 font-display text-[40px] leading-none sm:text-6xl">Welcome to EIGHT.</h1>
                 <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/60">Tonight could be anywhere. This is a concept prototype: every sleep, device and dream feature you’ll see is simulated.</p>
               </div>
             )}

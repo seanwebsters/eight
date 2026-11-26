@@ -24,7 +24,7 @@ export default function Nights() {
 
   return (
     <div className="px-5 pt-[84px] sm:px-8 lg:px-8 lg:pt-2">
-      <h1 className="font-display text-[44px] leading-none sm:text-6xl">My Nights</h1>
+      <h1 className="font-display text-[34px] leading-none sm:text-5xl">My Nights</h1>
       <p className="mt-2 flex items-center gap-1.5 text-[14px] text-white/50"><Lock size={13} />Private to you · stored on this device</p>
 
       <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:max-w-4xl">

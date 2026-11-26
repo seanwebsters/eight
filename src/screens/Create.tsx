@@ -107,7 +107,7 @@ export default function Create() {
             </div>
             <div className="relative mx-auto max-w-3xl px-5 pt-[96px] sm:px-8 lg:pt-8">
               <Pill><Sparkles size={11} />EIGHT Create</Pill>
-              <h1 className="mt-4 font-display text-[48px] leading-[0.98] text-balance sm:text-7xl">Describe your perfect dream.</h1>
+              <h1 className="mt-4 font-display text-[38px] leading-[1.02] text-balance sm:text-6xl">Describe your perfect dream.</h1>
               <p className="mt-3 max-w-lg text-[15px] text-white/60">Anywhere, any feeling. EIGHT will compose a world, a soundscape and a night around it.</p>
 
               <div className="mt-7 rounded-3xl bg-white/[0.06] p-1.5 backdrop-blur-xl hairline focus-within:ring-1 focus-within:ring-lumen/50">
@@ -196,7 +196,7 @@ export default function Create() {
               <div className="pulse-soft mx-auto w-fit"><Emblem size={84} glow stroke={2.4} /></div>
               <div className="mt-10 h-8">
                 <AnimatePresence mode="wait">
-                  <motion.div key={stage} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="font-display text-[28px] italic">{STAGES[stage]}…</motion.div>
+                  <motion.div key={stage} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="font-display text-[28px]">{STAGES[stage]}…</motion.div>
                 </AnimatePresence>
               </div>
               <div className="mx-auto mt-6 flex w-48 gap-1.5">
@@ -215,8 +215,8 @@ export default function Create() {
               <div className="absolute inset-x-0 bottom-0 px-5 pb-6 sm:px-8 lg:px-8 lg:pb-12">
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 1 }}>
                   <div className="flex flex-wrap gap-2"><Pill tone="light"><Sparkles size={10} />Created for you</Pill><Pill>{INTENSITY_LABEL[result.intensity]}</Pill></div>
-                  <h1 className="mt-4 max-w-3xl font-display text-[50px] leading-[0.98] text-balance sm:text-7xl">{result.title}</h1>
-                  <p className="mt-3 max-w-xl font-display text-xl italic text-white/70">“{result.tagline}”</p>
+                  <h1 className="mt-4 max-w-3xl font-display text-[38px] leading-[1.02] text-balance sm:text-6xl">{result.title}</h1>
+                  <p className="mt-3 max-w-xl text-[15px] text-white/60">“{result.tagline}”</p>
                 </motion.div>
               </div>
             </section>
